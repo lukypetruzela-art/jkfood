@@ -1066,7 +1066,8 @@ def build_en():
     # --- stránky pro firmy (Průmysl, obory, Výzkum a vývoj, Hotová jídla): obsah z anglických dat, menu a patička překladem
     items = load_items()
     b2b = [("prumysl.html", lambda: page_prumysl("en")), ("vyzkum-a-vyvoj.html", lambda: page_vyvoj("en")),
-           ("hotova-jidla.html", lambda: page_jidla("en"))] + [(o["file"], lambda o=o: page_obor(o, items, "en")) for o in OBORY] \
+           ("hotova-jidla.html", lambda: page_jidla("en")), ("kvalita-a-bezpecnost.html", lambda: page_kvalita("en")),
+           ("ke-stazeni.html", lambda: page_stazeni("en"))] + [(o["file"], lambda o=o: page_obor(o, items, "en")) for o in OBORY] \
         + [(f, lambda k=k: page_legal(k, "en")) for k, f in LEGAL_FILES.items()]
     b2b_pages = []
     for cz, render in b2b:
@@ -1153,6 +1154,8 @@ def build_ai(items):
 - [Průmysl]({SITE}/prumysl.html): suroviny a směsi pro potravinářské výrobce, obory, postup spolupráce
 """ + "".join(f"- [{o['nav']}]({SITE}/{o['file']}): {o['tag']}\n" for o in OBORY) + f"""- [Výzkum a vývoj]({SITE}/vyzkum-a-vyvoj.html): vývoj receptur na míru, vzorky k testování
 - [Hotová jídla CHUŤ a HOT&GO]({SITE}/hotova-jidla.html): hotová jídla v kelímku vlastních značek
+- [Kvalita a bezpečnost]({SITE}/kvalita-a-bezpecnost.html): stálá kvalita šarží, certifikace, dokumenty pro schvalování dodavatele
+- [Ke stažení]({SITE}/ke-stazeni.html): katalog, certifikáty, specifikace, alergenová tabulka
 - [English version]({SITE}/en/): company overview and product range in English
 
 ## Skupiny sortimentu
@@ -1354,7 +1357,7 @@ def why_html(lang="cs", hid="ob-why"):
 
 
 def bullets(lead, pts):
-    return (f'<div class="b2b-focus"><p>{lead}</p><ul>' + "".join(f"<li>{nbsp(esc(x))}</li>" for x in pts) + "</ul></div>")
+    return (f'<div class="b2b-focus"><p>{lead}</p><ul>' + "".join(f"<li>{x if x.startswith('<mark') else nbsp(esc(x))}</li>" for x in pts) + "</ul></div>")
 
 
 def form_link(obor, typ=None):
@@ -1368,7 +1371,7 @@ def b2b_page(file, title, desc, crumbs, h1, intro, body, cta, lang="cs"):
     url = f"{SITE}/{file}" if lang == "cs" else f"{SITE}/en/{en_file}"
     graph = [{"@type": "WebPage", "@id": f"{url}#stranka", "url": url, "name": h1,
               "description": desc, "inLanguage": lang, "about": {"@id": f"{SITE}/#firma"}}]
-    nav = {"prumysl.html": "prumysl.html", "vyzkum-a-vyvoj.html": "vyzkum-a-vyvoj.html"}.get(file)
+    nav = {"prumysl.html": "prumysl.html", "vyzkum-a-vyvoj.html": "vyzkum-a-vyvoj.html", "kvalita-a-bezpecnost.html": "kvalita-a-bezpecnost.html"}.get(file)
     if file in {o["file"] for o in OBORY}:
         nav = "prumysl.html"
     return simple_page(file, title, desc, crumbs, h1, intro, body, cta, graph, nav_current=nav, en_file=en_file, write=lang == "cs")
@@ -1548,6 +1551,98 @@ def page_jidla(lang="cs"):
 FILL = '<mark class="fill">[doplnit: {}]</mark>'
 
 
+# ---------------------------------------------------------------- Kvalita a bezpečnost, Ke stažení
+# Tvrzení, která musí potvrdit firma, jsou označená FILL (žlutě [doplnit: …]) – nic se nevymýšlí.
+QUALITY_CS = dict(
+    title="Kvalita a bezpečnost – stálá kvalita v každé šarži | J.K.FOOD",
+    desc="Kvalita a bezpečnost potravinářských surovin J.K.FOOD: stálá chuť, barva a sypkost v každé šarži, certifikace a dokumenty pro schvalování dodavatele.",
+    h1="Kvalita a bezpečnost",
+    intro="Pro potravinářské výrobce je rozhodující, aby se surovina chovala stejně v každé dodávce. Proto u každé směsi hlídáme stejnou chuť, barvu i sypkost.",
+    tag="Stálá kvalita v každé šarži", h2="Certifikovaná kvalita a&nbsp;bezpečnost",
+    p="Dokumenty, které potřebujete při schvalování dodavatele, shrnujeme na jednom místě. Chybí vám něco? Napište nám.",
+    lead="Certifikáty a normy:",
+    pts=[FILL.format("seznam skutečně držených certifikátů, např. ISO a IFS, včetně platnosti")],
+    alt="Kontrola vzorku kořenicí směsi v laboratoři",
+    h_watch="Co hlídáme",
+    watch=[("Stálost šarží", "Stejná chuť, barva a sypkost v&nbsp;každé šarži. Recepturu zafixujeme, aby každá šarže byla stejná."),
+           ("Suroviny a dodavatelé", FILL.format("jak se kontrolují vstupní suroviny a dodavatelé")),
+           ("Sledovatelnost", FILL.format("jak lze šarži dohledat od suroviny až po expedici")),
+           ("Alergeny", FILL.format("jak se nakládá s alergeny a kde najdou zákazníci informace"))],
+    h_docs="Dokumenty pro schvalování dodavatele",
+    docs_p="Certifikáty, specifikace a přehled alergenů najdete na stránce <a href=\"ke-stazeni.html\">Ke stažení</a>. Nenašli jste, co potřebujete? Napište nám.",
+    cta_title="Potřebujete doklady k výrobku?",
+    cta_text="Napište nám, které certifikáty nebo specifikace potřebujete – ozveme se vám.",
+    cta_btn="Vyžádat dokumenty", cta_dl="Ke stažení", obor="Kvalita a bezpečnost")
+QUALITY_ICONS = ['<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+                 '<path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.4-7 11-7 11z" opacity="0"/><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+                 '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5M8 10.5h5M10.5 8v5"/>',
+                 '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v5M12 17.8v.2"/>']
+
+DOWNLOADS_CS = dict(
+    title="Ke stažení – katalog, certifikáty a specifikace | J.K.FOOD",
+    desc="Dokumenty J.K.FOOD pro obchodní partnery: katalog produktů, certifikáty, specifikace výrobků a alergenová tabulka.",
+    h1="Ke stažení", intro="Katalog, certifikáty a specifikace pro obchodní partnery na jednom místě.",
+    h_list="Dokumenty", get="Stáhnout", soon="Připravujeme", ask="Vyžádat e-mailem",
+    cta_title="Nenašli jste, co potřebujete?", cta_text="Napište nám, který dokument hledáte – například specifikaci, prohlášení nebo doklady pro schvalování dodavatele.", cta_btn="Napsat poptávku", cta_q="Kvalita a bezpečnost",
+    obor="Ke stažení")
+
+
+def kvalita_icon(i):
+    return _IC.format(QUALITY_ICONS[i])
+
+
+def page_kvalita(lang="cs"):
+    L = ui(lang)
+    T = _en().QUALITY_EN if lang == "en" else QUALITY_CS
+    watch = "".join(f"<li>{kvalita_icon(i)}<h3>{t}</h3><p>{x}</p></li>" for i, (t, x) in enumerate(T["watch"]))
+    body = (f'<section class="obor-sec b2b-split" aria-labelledby="kv-co"><div><p class="b2b-tag">{T["tag"]}</p>'
+            f'<h2 class="obor-h" id="kv-co">{T["h2"]}</h2><p class="b2b-p">{T["p"]}</p>'
+            + bullets(T["lead"], T["pts"]) + "</div>" + photo("pilir-vyvoj", T["alt"]) + "</section>"
+            f'<section class="obor-sec" aria-labelledby="kv-watch"><h2 class="obor-h" id="kv-watch">{T["h_watch"]}</h2>'
+            f'<ul class="b2b-why">{watch}</ul></section>'
+            f'<section class="obor-sec" aria-labelledby="kv-docs"><h2 class="obor-h" id="kv-docs">{T["h_docs"]}</h2>'
+            f'<p class="b2b-p">{T["docs_p"]}</p></section>')
+    cta = cta_band("kv-cta", T["cta_title"], T["cta_text"],
+                   [("btn-white", form_link(T["obor"]), T["cta_btn"]), ("btn-ghost", "ke-stazeni.html", T["cta_dl"])])
+    return b2b_page("kvalita-a-bezpecnost.html", T["title"], T["desc"], [(L["home"], ""), (T["h1"], "kvalita-a-bezpecnost.html")], T["h1"], T["intro"], body, cta, lang)
+
+
+def load_downloads():
+    return json.loads((ROOT / "assets" / "ke-stazeni.json").read_text(encoding="utf-8"))
+
+
+def file_label(path):
+    ext = path.suffix.lstrip(".").upper()
+    kb = path.stat().st_size / 1024
+    size = f"{kb / 1024:.1f}".replace(".", ",") + " MB" if kb >= 1024 else f"{round(kb)} kB"
+    return f"{ext} · {size}"
+
+
+DL_IC = ('<span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
+         'stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>')
+
+
+def page_stazeni(lang="cs"):
+    L = ui(lang)
+    T = _en().DOWNLOADS_EN if lang == "en" else DOWNLOADS_CS
+    rows = []
+    for d in load_downloads():
+        name = d["nazev_en"] if lang == "en" else d["nazev"]
+        desc = d["popis_en"] if lang == "en" else d["popis"]
+        f = ROOT / "download" / d["soubor"] if d.get("soubor") else None
+        if f and f.is_file():
+            act = (f'<a class="btn btn-line" href="download/{esc(d["soubor"])}" download>{T["get"]} <span class="dl-meta">{file_label(f)}</span></a>')
+        else:
+            act = (f'<span class="dl-soon">{T["soon"]}</span><a class="btn btn-line" href="index.html?dokument={quote(name, safe="")}#kontakt">{T["ask"]}</a>')
+        rows.append(f'<li class="dl">{DL_IC}<div class="dl-t"><h3>{esc(name)}</h3><p>{esc(desc)}</p></div><div class="dl-act">{act}</div></li>')
+    body = (f'<section class="obor-sec" aria-labelledby="dl-h"><h2 class="obor-h" id="dl-h">{T["h_list"]}</h2><ul class="dl-list">{"".join(rows)}</ul></section>')
+    cta = cta_band("dl-cta", T["cta_title"], T["cta_text"],
+                   [("btn-white", form_link(T["obor"]), T["cta_btn"]), ("btn-ghost", "kvalita-a-bezpecnost.html", T["cta_q"])])
+    return b2b_page("ke-stazeni.html", T["title"], T["desc"], [(L["home"], ""), (T["h1"], "ke-stazeni.html")], T["h1"], T["intro"], body, cta, lang)
+
+
+
+
 def legal_texts(lang):
     """Texty stránek Ochrana osobních údajů a Cookies. Místa [doplnit] musí firma doplnit/ověřit."""
     if lang == "en":
@@ -1647,7 +1742,10 @@ def build_b2b(items):
     page_prumysl()
     page_vyvoj()
     page_jidla()
-    return [("prumysl.html", "0.9"), ("vyzkum-a-vyvoj.html", "0.8"), ("hotova-jidla.html", "0.8")] + [(o["file"], "0.8") for o in OBORY]
+    page_kvalita()
+    page_stazeni()
+    return [("prumysl.html", "0.9"), ("vyzkum-a-vyvoj.html", "0.8"), ("hotova-jidla.html", "0.8"),
+            ("kvalita-a-bezpecnost.html", "0.7"), ("ke-stazeni.html", "0.5")] + [(o["file"], "0.8") for o in OBORY]
 
 
 AVIF_RE = re.compile(r'(img/[\w/-]+)\.webp')

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "katalog",
+    "nazev": "Katalog produktů",
+    "popis": "Přehled sortimentu J.K.FOOD pro potravinářské výrobce.",
+    "nazev_en": "Product catalogue",
+    "popis_en": "Overview of the J.K.FOOD range for food producers.",
+    "soubor": ""
+  },
+  {
+    "id": "certifikaty",
+    "nazev": "Certifikáty",
+    "popis": "Platné certifikáty společnosti.",
+    "nazev_en": "Certificates",
+    "popis_en": "The company's valid certificates.",
+    "soubor": ""
+  },
+  {
+    "id": "specifikace",
+    "nazev": "Specifikace výrobků",
+    "popis": "Technické listy a specifikace jednotlivých výrobků.",
+    "nazev_en": "Product specifications",
+    "popis_en": "Technical data sheets and specifications of individual products.",
+    "soubor": ""
+  },
+  {
+    "id": "alergeny",
+    "nazev": "Alergenová tabulka",
+    "popis": "Přehled alergenů ve výrobcích.",
+    "nazev_en": "Allergen table",
+    "popis_en": "Overview of allergens in our products.",
+    "soubor": ""
+  }
+]

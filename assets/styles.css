@@ -961,3 +961,21 @@ body.has-enq .mcta{display:none}
   .enq-send{padding:0 18px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.kat-card,.kat-add,.enq-chev,.kat-card-go .i-next{transition:none}}
+
+/* ================= Ke stažení, odkaz u čísel na úvodu ================= */
+.stats a{color:inherit;text-decoration:underline;text-decoration-color:rgba(103,93,91,.4);text-underline-offset:3px}
+.stats a:hover{color:var(--red);text-decoration-color:currentColor}
+.dl-list{border-top:1px solid var(--ink)}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.dl-ic{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--drop);background:var(--blush);color:var(--red)}
+.dl-ic svg{width:26px;height:26px}
+.dl-t h3{font-size:clamp(19px,1.8vw,22px);line-height:1.2;font-weight:600;letter-spacing:-.015em}
+.dl-t p{margin-top:4px;font-size:15.5px;color:var(--muted)}
+.dl-act{display:flex;align-items:center;gap:14px}
+.dl-soon{font-size:14px;color:var(--muted);white-space:nowrap}
+.dl-meta{font-size:13px;font-weight:500;color:var(--muted)}
+.dl .btn{min-height:44px;padding:0 20px;font-size:15.5px;white-space:nowrap}
+@media (max-width:640px){
+  .dl{grid-template-columns:auto minmax(0,1fr)}
+  .dl-act{grid-column:1/-1;justify-content:space-between}
+}

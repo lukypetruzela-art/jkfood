@@ -48,6 +48,8 @@ COMMON = [
     (">O nás</a>", ">About us</a>"),
     (">Náš tým</a>", ">Our team</a>"),
     (">Kontakt</a>", ">Contact</a>"),
+    (">Kvalita a bezpečnost</a>", ">Quality and safety</a>"),
+    (">Ke stažení</a>", ">Downloads</a>"),
     (">O firmě <span", ">Company <span"),
     ("<h3>Sortiment</h3>", "<h3>Products</h3>"),
     ("<h3>Firma</h3>", "<h3>Company</h3>"),
@@ -90,7 +92,7 @@ INDEX = [
     ("<span>Rodinná firma s&nbsp;tradicí</span>", "<span>Family company with tradition</span>"),
     ("<span>Profesionálů, kteří rozumí surovinám i&nbsp;výrobě</span>", "<span>Professionals who understand ingredients and production</span>"),
     ("<span>Výrobní kapacita ročně</span>", "<span>Annual production capacity</span>"),
-    ("<span>Certifikovaná kvalita a&nbsp;bezpečnost</span>", "<span>Certified quality and safety</span>"),
+    ("<span><a href=\"kvalita-a-bezpecnost.html\">Certifikovaná kvalita a&nbsp;bezpečnost</a></span>", "<span><a href=\"kvalita-a-bezpecnost.html\">Certified quality and safety</a></span>"),
     ('alt="Misky s mletou paprikou, kurkumou, pepřem, kmínem, majoránkou, česnekem, chilli a kořenicími směsmi"', 'alt="Bowls of ground paprika, turmeric, pepper, caraway, marjoram, garlic, chilli and seasoning blends"'),
     # video
     ("Seznamte se s&nbsp;námi ve videu</span>", "Meet us in our video (in Czech)</span>"),
@@ -183,6 +185,8 @@ INDEX = [
     ("'Dobrý den, mám zájem o výrobek: '", "'Hello, I am interested in the product: '"),
     ("'Dobrý den, mám zájem o tyto výrobky:\\n'", "'Hello, I am interested in these products:\\n'"),
     ("'Konzultace výběru ze sortimentu'", "'Help with choosing from the range'"),
+    ("'Dobrý den, prosíme o zaslání dokumentu: '", "'Hello, please send us the document: '"),
+    ("'Dokument: '", "'Document: '"),
     ("'Dobrý den, potřebujeme poradit s výběrem ze sortimentu. Vyrábíme: \\n\\n'", "'Hello, we need advice on choosing from your range. We produce: \\n\\n'"),
     ("'Vyplňte prosím jméno.'", "'Please enter your name.'"),
     ("'Vyplňte prosím e-mail.'", "'Please enter your e-mail.'"),
@@ -280,6 +284,7 @@ B2B_FILES = {
     "prumysl.html": "industry.html", "vyzkum-a-vyvoj.html": "research-development.html", "hotova-jidla.html": "ready-meals.html",
     "masny-prumysl.html": "meat-processing.html", "pekarstvi.html": "bakery.html", "mlekarny.html": "dairy.html",
     "snacky-a-pochutiny.html": "snacks.html", "gastro-a-jidelny.html": "food-service.html", "privatni-znacka.html": "private-label.html",
+    "kvalita-a-bezpecnost.html": "quality-safety.html", "ke-stazeni.html": "downloads.html",
 }
 
 B2B_UI = {
@@ -493,3 +498,38 @@ LEGAL_EN = {
         ],
         note=""),
 }
+
+
+# ---------------------------------------------------------------- Kvalita a bezpečnost, Ke stažení
+def _fill(t):
+    return '<mark class="fill">[to be added: ' + t + ']</mark>'
+
+
+QUALITY_EN = dict(
+    title="Quality and safety – consistent quality in every batch | J.K.FOOD",
+    desc="Quality and safety of J.K.FOOD food ingredients: the same taste, colour and flowability in every batch, certification and supplier approval documents.",
+    h1="Quality and safety",
+    intro="For food manufacturers it is essential that an ingredient behaves the same in every delivery. That is why we watch the taste, colour and flowability of every blend.",
+    tag="Consistent quality in every batch", h2="Certified quality and safety",
+    p="We keep the documents you need for supplier approval in one place. Missing something? Write to us.",
+    lead="Certificates and standards:",
+    pts=[_fill("list of certificates actually held, e.g. ISO and IFS, with validity")],
+    alt="Checking a seasoning blend sample in the laboratory",
+    h_watch="What we monitor",
+    watch=[("Batch consistency", "The same taste, colour and flowability in every batch. We fix the recipe so that every batch is the same."),
+           ("Ingredients and suppliers", _fill("how incoming ingredients and suppliers are checked")),
+           ("Traceability", _fill("how a batch can be traced from raw material to dispatch")),
+           ("Allergens", _fill("how allergens are handled and where customers find the information"))],
+    h_docs="Documents for supplier approval",
+    docs_p="Certificates, specifications and an allergen overview are on the <a href=\"ke-stazeni.html\">Downloads</a> page. Can't find what you need? Write to us.",
+    cta_title="Do you need documents for a product?",
+    cta_text="Tell us which certificates or specifications you need – we will get back to you.",
+    cta_btn="Request documents", cta_dl="Downloads", obor="Quality and safety")
+
+DOWNLOADS_EN = dict(
+    title="Downloads – catalogue, certificates and specifications | J.K.FOOD",
+    desc="J.K.FOOD documents for business partners: product catalogue, certificates, product specifications and allergen table.",
+    h1="Downloads", intro="The catalogue, certificates and specifications for business partners in one place.",
+    h_list="Documents", get="Download", soon="Coming soon", ask="Request by e-mail",
+    cta_title="Can't find what you need?", cta_text="Tell us which document you are looking for – for example a specification, a declaration or supplier approval documents.", cta_btn="Send an enquiry", cta_q="Quality and safety",
+    obor="Downloads")

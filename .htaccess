@@ -57,7 +57,7 @@ ErrorDocument 404 /404.html
     RewriteRule ^spoluprace/?$   /#firmy [R=301,L,NE,NC]
     RewriteRule ^novinky(/.*)?$  / [R=301,L,NC]
     RewriteRule ^kariera/?$      /kariera.html [R=301,L,NC]
-    RewriteRule ^ke-stazeni/?$   / [R=301,L,NC]
+    RewriteRule ^ke-stazeni/?$   /ke-stazeni.html [R=301,L,NC]
 
     # stará stránkování úvodní stránky (/?p=2 …)
     RewriteCond %{QUERY_STRING} ^p=\d+$
