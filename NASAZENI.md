@@ -25,7 +25,7 @@ a co ověřit ručně (⚠️): verzi PHP, rozšíření, .htaccess, HTTPS, záp
 ## Postup
 
 1. **Nahrát soubory** do kořenové složky webu (u zkušební verze do složky subdomény). Nenahrávat:
-   `tools/`, `podklady/`, `.git/`, `vercel.json`, soubory `*.md` (návody).
+   `tools/`, `podklady/`, `.git/`, `vercel.json`, soubory `*.md` (návody). Složku `download/` (soubory ke stažení) nahrávat ano.
 2. **Nastavení:** zkopírovat `api/config.example.php` jako `api/config.php` a vyplnit:
    - údaje SMTP (`smtp_host`, `smtp_port`, `smtp_secure`, `smtp_user`, `smtp_pass`, `from_email`, `to`),
    - `allowed_origins` – adresy, ze kterých smí formulář odesílat (u zkušební verze přidat `https://test.kostera.cz`),

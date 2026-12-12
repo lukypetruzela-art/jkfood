@@ -245,7 +245,7 @@ def build_catalog(items, v):
                                                for i, p in enumerate(shown)]},
         }]
         alts = None
-        head = head_common(title, desc, file, alternates=alts) + "\n" + ld({"@context": "https://schema.org", "@graph": graph})
+        head = head_common(title, desc, file, alternates=alts) + "\n" + ld({"@context": "https://schema.org", "@graph": graph}) + "\n" + PHERO_PRELOAD
         page = (tpl.replace("{{TITLE}}", esc(title)).replace("{{DESCRIPTION}}", esc(desc)).replace("{{HEAD}}", head)
                 .replace("{{V}}", v).replace("{{CRUMBS}}", crumbs_html).replace("{{H1}}", esc(h1))
                 .replace("{{INTRO}}", nbsp(esc(intro))).replace("{{PLACEHOLDER}}", esc(placeholder))
@@ -529,7 +529,7 @@ def build_overview(items, v, lang="cs"):
         "mainEntity": {"@type": "ItemList", "numberOfItems": n_all,
                        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["n"]} for i, p in enumerate(items)]}}]
     head = head_common(title, desc, "sortiment.html", alternates={"cs": "sortiment.html", "en": "en/products.html"}) + "\n" + ld(
-        {"@context": "https://schema.org", "@graph": graph})
+        {"@context": "https://schema.org", "@graph": graph}) + "\n" + PHERO_PRELOAD
     top = (tpl[: tpl.index("{{HEADER}}")].replace("{{TITLE}}", esc(title)).replace("{{DESCRIPTION}}", esc(desc))
            .replace("{{HEAD}}", head).replace("{{V}}", v))
     legacy = {c["id"]: c["file"] for c in CATS} if lang == "cs" else {}
@@ -708,6 +708,12 @@ PHERO_BG = ('<picture class="phero-bg"><source media="(max-width:760px)" srcset=
             '<img src="img/uvod.jpg" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture>')
 
 
+# fotku záhlaví načíst hned (je to nejvýraznější prvek stránky): AVIF, mobil a počítač zvlášť
+PHERO_PRELOAD = ('<link rel="preload" as="image" href="img/uvod-m-600.avif" media="(max-width:760px)" type="image/avif" fetchpriority="high">\n'
+                 '<link rel="preload" as="image" href="img/uvod-1536.avif" imagesrcset="img/uvod-900.avif 900w, img/uvod-1536.avif 1536w" '
+                 'imagesizes="100vw" media="(min-width:761px)" type="image/avif" fetchpriority="high">')
+
+
 def simple_page(file, title, desc, crumbs, h1, intro, body, cta, graph, nav_current=None, en_file=None, write=True):
     """Podstránka se stejnou hlavičkou a patičkou jako index.html (Náš tým, Kariéra)."""
     idx = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -724,7 +730,8 @@ def simple_page(file, title, desc, crumbs, h1, intro, body, cta, graph, nav_curr
     crumbs_html = '<nav class="crumbs" aria-label="Drobečková navigace">' + '<span aria-hidden="true">/</span>'.join(
         (f'<a href="{u or "index.html"}">{esc(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page">{esc(n)}</span>')
         for i, (n, u) in enumerate(crumbs)) + "</nav>"
-    page = f"""{head_start}{meta}{head_rest}</head>
+    page = f"""{head_start}{meta}
+{PHERO_PRELOAD}{head_rest}</head>
 <body>
 {symbols}
 

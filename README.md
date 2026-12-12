@@ -18,6 +18,7 @@ Statický web (HTML, CSS, JS) generovaný skriptem v Pythonu, s PHP jen pro popt
 | `api/` | PHP: poptávkový formulář (`poptavka.php`), data kariéry pro web (`kariera.php`) |
 | `admin/` | PHP: administrace kariéry |
 | `img/` | fotky (WebP/AVIF/JPG), popis v `img/README.md` |
+| `download/`, `assets/ke-stazeni.json` | soubory ke stažení (katalog, certifikáty…) a jejich seznam, návod v `download/README.md` |
 | `en/`, `sortiment*.html`, `prumysl.html`, obory, `nas-tym.html`, `kariera.html`… | **vygenerované** – neupravovat ručně |
 
 ## Úpravy
