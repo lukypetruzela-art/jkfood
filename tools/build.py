@@ -1018,8 +1018,8 @@ def build_en():
     html = re.sub(r"(\d+)&nbsp;výrob(?:ek|ky|ků)", r"\1&nbsp;products", html)
     html = re.sub(r"page: '([\w-]+\.html)'", lambda m: f"page: '{T.B2B_FILES.get(m.group(1), '../' + m.group(1))}'", html)
     html = meta(html, "J.K.FOOD – Czech producer of spices and seasoning blends",
-                "Family company from Větřkovice, Czech Republic. Since 1996 we have produced spices, seasoning blends, dried vegetables "
-                "and dehydrated foods for food manufacturers and catering.", "", "",
+                "Family company from Větřkovice, Czech Republic. Since 1996 we have made spices, seasoning blends and dried "
+                "vegetables for food producers and catering.", "", "",
                 [org, {"@type": "WebSite", "@id": f"{SITE}/en/#web", "url": f"{SITE}/en/", "name": "J.K.FOOD", "inLanguage": "en",
                        "publisher": {"@id": f"{SITE}/#firma"}}, faq_ld("en")])
     (ROOT / "en" / "index.html").write_text(lang_link(paths(html), ""), encoding="utf-8")
@@ -1030,9 +1030,9 @@ def build_en():
     graph = [org, breadcrumbs_ld([("Home", "en/"), ("Products", "en/products.html")]),
              {"@type": "CollectionPage", "url": f"{SITE}/en/products.html", "name": "Products", "inLanguage": "en",
               "description": "J.K.FOOD product range – spices, seasoning blends, dried vegetables, meat industry blends, stocks, soups and more."}]
-    html = meta(html, "Products – spices, seasoning blends and dehydrated foods | J.K.FOOD",
-                "Over 490 products from J.K.FOOD, Czech Republic: single spices, seasoning blends, dried vegetables, blends for the "
-                "meat industry, dried mushrooms, stocks, soups and potato products.", "products.html", "sortiment.html", graph)
+    html = meta(html, "Products – spices and blends for food producers | J.K.FOOD",
+                "Over 490 products from J.K.FOOD: single spices, seasoning blends, dried vegetables, blends for the meat industry, "
+                "mushrooms, stocks, soups and potato products.", "products.html", "sortiment.html", graph)
     (ROOT / "en" / "products.html").write_text(lang_link(paths(html), "sortiment.html"), encoding="utf-8")
 
     # --- tým

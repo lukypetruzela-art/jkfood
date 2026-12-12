@@ -14,6 +14,7 @@ Statický web (HTML, CSS, JS) generovaný skriptem v Pythonu, s PHP jen pro popt
 | `tools/i18n_en.py` | anglické texty |
 | `tools/sortiment.template.html` | šablona stránek katalogu |
 | `tools/cssmin.py` | zmenšení stylů (jen použitá pravidla) |
+| `tools/tests/` | automatické kontroly webu (`run.sh`) |
 | `api/` | PHP: poptávkový formulář (`poptavka.php`), data kariéry pro web (`kariera.php`) |
 | `admin/` | PHP: administrace kariéry |
 | `img/` | fotky (WebP/AVIF/JPG), popis v `img/README.md` |
@@ -31,6 +32,16 @@ Statický web (HTML, CSS, JS) generovaný skriptem v Pythonu, s PHP jen pro popt
 3. Náhled: `python3 -m http.server` a otevřít `http://localhost:8000` (formulář a administrace potřebují PHP: `php -S localhost:8000`).
 
 Potřeba: Python 3.10+ s knihovnami `Pillow` (fotky AVIF) a `fontTools` (jen při úpravě písem).
+
+## Kontrola před nahráním
+
+```bash
+tools/tests/run.sh
+```
+
+Spustí tři kontroly: statickou (`lint.py`: title, popisy, odkazy, sitemap), běhovou (`smoke.js`: všech 39 stránek v počítači
+i mobilu bez chyb) a funkční test katalogu (`catalog.js`: hledání, filtry, stránkování, poptávka). Potřeba je `playwright`
+(`npm i -g playwright && npx playwright install chromium`).
 
 ## Návody
 

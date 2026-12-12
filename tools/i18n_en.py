@@ -319,7 +319,7 @@ OBORY_EN = {
     "masny-prumysl.html": dict(
         name="Meat processing", nav="Meat processing",
         title="Seasoning and combi blends for meat processing | J.K.FOOD",
-        desc="Seasoning and technological blends for butchers and meat producers: sausages, salami, frankfurters, ham. Stable taste and colour, precise dosing, pre-weighed batches.",
+        desc="Seasoning and technological blends for meat producers: sausages, salami, frankfurters, ham. Stable taste and colour, precise dosing, pre-weighed batches.",
         h1="Butchers and meat processing", tag="Taste, colour and texture under control",
         intro="For butchers and meat producers we supply seasoning and technological blends tailored to the specific requirements of meat production.",
         focus=["stable taste and colour", "compatibility with your production technology", "simple and precise dosing"],
@@ -367,8 +367,8 @@ OBORY_EN = {
                ("Ready blends and ingredients", "Blends for meat, fish and vegetables, potato products, pasta and dried mushrooms.")]),
     "privatni-znacka.html": dict(
         name="Private label and OEM", nav="Private label and OEM",
-        title="Private label and OEM – spices and blends under your brand | J.K.FOOD",
-        desc="Private label and OEM cooperation: recipe development, optimisation for production, standardisation and long-term supply of spices and blends under the partner's brand.",
+        title="Private label and OEM – spices under your brand | J.K.FOOD",
+        desc="Private label and OEM cooperation: recipe development, optimisation for production and long-term supply of spices and blends under your brand.",
         h1="Private label and OEM", tag="Development and production to order",
         intro="We offer industrial and retail partners private label and OEM cooperation. We develop recipes, optimise them for production and supply long-term.",
         focus_lead="Our cooperation includes:",
@@ -376,7 +376,7 @@ OBORY_EN = {
 }
 
 PRUMYSL_EN = dict(
-    title="Industry – ingredients and blends for food manufacturers | J.K.FOOD",
+    title="Industry – ingredients and blends for food producers | J.K.FOOD",
     desc="Dehydrated ingredients, seasoning and technological blends for the food industry: meat processing, bakery, dairy, snacks, private label and OEM.",
     h1="Solutions for food manufacturers and processors",
     intro="We supply ingredients and blends for the food industry, where consistent quality, repeatable taste and functionality in the production process are key. We work with manufacturers across food sectors.",
@@ -390,7 +390,7 @@ PRUMYSL_EN = dict(
 
 VYVOJ_EN = dict(
     title="Research and development of custom seasoning blends | J.K.FOOD",
-    desc="Our own development facilities: custom recipes, adjustments of taste and composition, batch stability and introduction into series production. Samples for testing.",
+    desc="Our own development facilities: custom recipes, adjustments of taste and composition, batch stability and series production. Samples for testing.",
     h1="Research and development",
     intro="Development is a natural part of J.K.FOOD. In our own development facilities we create and test recipes so that they meet requirements for taste, functionality and long-term stability.",
     tag="Consistent quality starts with development", h2="What our development covers",
