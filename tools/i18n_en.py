@@ -49,7 +49,6 @@ COMMON = [
     (">Náš tým</a>", ">Our team</a>"),
     (">Kontakt</a>", ">Contact</a>"),
     (">Kvalita a bezpečnost</a>", ">Quality and safety</a>"),
-    ('aria-label="Zavolat +420 556 310 205"', 'aria-label="Call +420 556 310 205"'),
     (">Ke stažení</a>", ">Downloads</a>"),
     (">O firmě <span", ">Company <span"),
     ("<h3>Sortiment</h3>", "<h3>Products</h3>"),
