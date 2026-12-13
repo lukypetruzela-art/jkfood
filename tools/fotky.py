@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Z fotek v podklady/fotky/ vytvoří webové verze v img/ (WebP + JPG; AVIF doplní tools/build.py).
 
-Spuštění: python3 tools/fotky.py   (potom python3 tools/build.py)
+Spuštění:
+  python3 tools/fotky.py --originaly SLOZKA   jednou: zmenší velké originály (sRGB, 3000 px) do podklady/fotky/
+  python3 tools/fotky.py                      vytvoří webové verze v img/   (potom python3 tools/build.py)
 Každá fotka se ořízne na poměr stran daný místem na webu kolem „středu zájmu“ (fx, fy v 0–1) a zmenší na zadané šířky.
 Úvodní fotka (uvod*) navíc dostane rozmazání vlevo pod textem a na mobilu dole – je přímo ve fotce, ne živým filtrem.
 """
+import io
+import sys
 from pathlib import Path
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageCms, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "podklady" / "fotky", ROOT / "img"
@@ -37,11 +41,12 @@ def crop(im, ratio, fx, fy):
     return im.crop((x, y, x + cw, y + ch))
 
 
-def save(im, name, widths):
+def save(im, name, widths, jpg_width=None):
     ratio = im.width / im.height
+    jw = jpg_width or max(widths)
     for w in widths:
         im.resize((w, round(w / ratio)), Image.LANCZOS).save(OUT / f"{name}-{w}.webp", quality=74, method=6)
-    im.resize((widths[-1], round(widths[-1] / ratio)), Image.LANCZOS).save(OUT / f"{name}.jpg", quality=80, optimize=True, progressive=True)
+    im.resize((jw, round(jw / ratio)), Image.LANCZOS).save(OUT / f"{name}.jpg", quality=80, optimize=True, progressive=True)
 
 
 def blur_mask(size, horizontal, start, end):
@@ -74,26 +79,50 @@ def shade(size, start, end_value):
 def header():
     """Záhlaví podstránek: bez lidí (výřez balicí linky s tácem a sáčky), vlevo rozmazané pod textem."""
     src = Image.open(SRC / "0014.jpg").convert("RGB")
-    band = src.crop((0, 430, 1280, 960)).resize((1536, 636), Image.LANCZOS)
+    w, h = src.size
+    band = src.crop((0, round(.448 * h), w, h)).resize((1536, 636), Image.LANCZOS)
     band = Image.composite(band.filter(ImageFilter.GaussianBlur(14)), band, blur_mask(band.size, True, .35, .65))
     band.save(OUT / "hlavicka-1536.webp", quality=72, method=6)
-    band.resize((900, 373), Image.LANCZOS).save(OUT / "hlavicka-900.webp", quality=72, method=6)
-    band.resize((900, 373), Image.LANCZOS).convert("RGB").save(OUT / "hlavicka.jpg", quality=78, optimize=True, progressive=True)
-    m = src.crop((250, 400, 1100, 960)).resize((600, 395), Image.LANCZOS)
+    small = band.resize((900, 373), Image.LANCZOS)
+    small.save(OUT / "hlavicka-900.webp", quality=72, method=6)
+    small.save(OUT / "hlavicka.jpg", quality=78, optimize=True, progressive=True)
+    m = src.crop((round(.195 * w), round(.417 * h), round(.86 * w), h)).resize((600, 395), Image.LANCZOS)
     m.save(OUT / "hlavicka-m-600.webp", quality=72, method=6)
 
 
 def hero():
     src = Image.open(SRC / "0014.jpg").convert("RGB")
-    wide = crop(src, 3 / 2, .5, .0).resize((1536, 1024), Image.LANCZOS)
-    blurred = wide.filter(ImageFilter.GaussianBlur(16))
+    wide = crop(src, 3 / 2, .5, .0).resize((2400, 1600), Image.LANCZOS)
+    blurred = wide.filter(ImageFilter.GaussianBlur(25))
     wide = Image.composite(blurred, wide, blur_mask(wide.size, True, .30, .62))        # vlevo pod textem rozmazané
     wide = ImageChops.multiply(wide, shade(wide.size, .55, .78))                       # vpravo mírně do tmava
-    save(wide, "uvod", (900, 1536))
+    save(wide, "uvod", (900, 1536, 2400), jpg_width=1536)
     # mobil: výřez na výšku, rozmazaný spodek pod textem
-    port = src.crop((500, 0, 500 + 562, 960)).resize((600, 1024), Image.LANCZOS)
+    w, h = src.size
+    port = src.crop((round(.39 * w), 0, round(.83 * w), h)).resize((600, 1024), Image.LANCZOS)
     port = Image.composite(port.filter(ImageFilter.GaussianBlur(14)), port, blur_mask(port.size, False, .40, .72).transpose(Image.FLIP_TOP_BOTTOM))
     port.save(OUT / "uvod-m-600.webp", quality=74, method=6)
+
+
+def originaly(folder):
+    """Velké originály (desítky MB) → pracovní kopie 3000 px v sRGB v podklady/fotky/ (název podle čísla snímku)."""
+    Image.MAX_IMAGE_PIXELS = None
+    srgb = ImageCms.createProfile("sRGB")
+    SRC.mkdir(parents=True, exist_ok=True)
+    for f in sorted(Path(folder).glob("*.jpg")):
+        num = f.stem.split("_")[-1][-4:]
+        im = Image.open(f)
+        im.draft("RGB", (im.width // 2, im.height // 2))
+        icc = im.info.get("icc_profile")
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        if icc:
+            try:
+                im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), srgb, outputMode="RGB")
+            except Exception as e:                       # neznámý profil: necháme barvy beze změny
+                print("  profil nelze převést:", e)
+        im.thumbnail((3000, 3000), Image.LANCZOS)
+        im.save(SRC / f"{num}.jpg", quality=88, optimize=True, progressive=True)
+        print(f"{f.name} → podklady/fotky/{num}.jpg {im.size}")
 
 
 def main():
@@ -106,4 +135,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--originaly":
+        originaly(sys.argv[2])
+    else:
+        main()
