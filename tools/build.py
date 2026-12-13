@@ -1579,17 +1579,21 @@ JIDLA_CS = dict(
 
 
 def jidla_products(lang):
-    """Kategorie a jednotlivá hotová jídla z assets/hotova-jidla.json."""
+    """Kategorie a jednotlivá hotová jídla z assets/hotova-jidla.json (název kategorie se v názvech jídel neopakuje)."""
     data = json.loads((ROOT / "assets" / "hotova-jidla.json").read_text(encoding="utf-8"))
     en = lang == "en"
     out = []
     for c in data["kategorie"]:
         badge = c.get("stitek_en" if en else "stitek", "")
-        items = "".join(f"<li>{esc(p[1] if en else p[0])}</li>" for p in c["produkty"])
+        groups = []
+        for g in c["skupiny"]:
+            name = g.get("nazev_en" if en else "nazev", "")
+            items = "".join(f"<li>{esc(p[1] if en else p[0])}</li>" for p in g["polozky"])
+            groups.append((f'<p class="hj-grp">{esc(name)}</p>' if name else "") + f"<ul>{items}</ul>")
         out.append(f'<div class="hj-cat"><div class="hj-cat-head"><h3>{esc(c["nazev_en"] if en else c["nazev"])}</h3>'
-                   + (f'<span class="hj-badge">{esc(badge)}</span>' if badge else "") + "</div>"
-                   f'<p>{esc(c["popis_en"] if en else c["popis"])}</p><ul>{items}</ul></div>')
-    return f'<div class="hj-cats">{"".join(out)}</div>'
+                   + (f'<span class="hj-badge">{esc(badge)}</span>' if badge else "") + "</div>" + "".join(groups) + "</div>")
+    note = data.get("poznamka_en" if en else "poznamka", "")
+    return (f'<p class="b2b-p hj-note">{esc(note)}</p>' if note else "") + f'<div class="hj-cats">{"".join(out)}</div>'
 
 
 def page_jidla(lang="cs"):
