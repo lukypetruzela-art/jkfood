@@ -1553,22 +1553,43 @@ def page_vyvoj(lang="cs"):
 
 JIDLA_CS = dict(
     title="Hotová jídla v kelímku CHUŤ a HOT&GO | J.K.FOOD",
-    desc="Hotová jídla v kelímku značek CHUŤ a HOT&GO: stačí zalít horkou vodou. Pro obchody, kanceláře, pracovní provozy i cestování.",
+    desc="Hotová jídla v kelímku CHUŤ a HOT&GO: instantní těstoviny bez lepku, rizoto, kaše a polévky. Stačí zalít horkou vodou. Pro obchody a provozy.",
     h1="Hotová jídla v kelímku CHUŤ a HOT&GO",
-    intro="Vlastní řada hotových jídel pro rychlou a jednoduchou přípravu. Jistota chuti, pohodlí a stejný výsledek bez ohledu na místo nebo situaci.",
-    tag="Spolehlivé řešení, když je čas rozhodující", h2="Kompletní jídlo za pár minut",
-    p="Řada hotových jídel v&nbsp;kelímku značek CHUŤ a&nbsp;HOT&amp;GO je určená pro rychlou a&nbsp;jednoduchou přípravu. Stačí zalít horkou vodou a&nbsp;za několik minut je jídlo připravené k&nbsp;podávání – doma, v&nbsp;práci i&nbsp;na cestách.",
-    lead="Každý kelímek:", pts=["je kompletní hotové jídlo", "má jasný a jednoduchý způsob přípravy", "dává pokaždé stejný chuťový výsledek", "nepotřebuje další suroviny ani vybavení"],
-    hero_alt="Kelímky HOT&amp;GO na dopravním pásu výrobní linky", h_types="Z naší výroby",
-    types_p="Aktuální druhy, gramáže a balení vám rádi pošleme.", types_btn="Vyžádat přehled druhů",
+    intro="Řada Ready Meals značek CHUŤ a HOT&GO: hotová jídla v kelímku pro rychlou a jednoduchou přípravu. Jistota chuti, komfort při použití a stabilní výsledek bez ohledu na místo nebo situaci.",
+    tag="Spolehlivé řešení, když je čas rozhodující", h2="Jednoduchost, funkčnost a opakovatelnost",
+    p="Hotová jídla reagují na potřeby moderního stravování: minimum času, minimum kroků, maximální funkčnost. Stačí zalít horkou vodou a během několika minut je jídlo v&nbsp;kelímku připravené k&nbsp;podávání.",
+    p2="Nejsou kompromisem. Vyvíjíme je s&nbsp;důrazem na praktické použití, konzistentní kvalitu a snadnou přípravu, aby fungovala stejně doma, v&nbsp;práci i&nbsp;na cestách.",
+    lead="Každý kelímek je navržen tak, aby:", pts=["představoval kompletní hotové jídlo", "měl jasně daný a jednoduchý způsob přípravy", "poskytoval stabilní chuťový výsledek", "nevyžadoval další suroviny ani vybavení"],
+    hero_alt="Kelímky HOT&amp;GO na dopravním pásu výrobní linky",
+    h_prod="Naše hotová jídla",
+    h_types="Z naší výroby",
+    types_p="Gramáže, balení a podmínky dodávek vám rádi pošleme.", types_btn="Vyžádat nabídku",
     gal=["Kelímek HOT&amp;GO Apple &amp; Cinnamon Porridge na pásu před uzavřením",
          "Kelímek HOT&amp;GO na konci tunelu výrobní linky", "Hotový kelímek HOT&amp;GO v kontrolním zařízení linky"],
-    h_b2b="Pro obchodní partnery",
-    pb="Hotová jídla v&nbsp;kelímku se snadno skladují, přenášejí i&nbsp;prodávají. Hodí se tam, kde zákazníci potřebují rychlé a&nbsp;spolehlivé jídlo – v&nbsp;kancelářích a&nbsp;pracovních provozech, pro studenty i&nbsp;na cestách.",
-    cards=[("Rychlá příprava", "Bez vaření – stačí horká voda."), ("Žádné nádobí navíc", "Jídlo se připraví i&nbsp;podává přímo v&nbsp;kelímku."),
-           ("Snadné skladování", "Kelímky se dobře skladují, přenášejí i&nbsp;vystavují."), ("Porce jako hotové jídlo", "Každý kelímek je plnohodnotná porce.")],
+    h_b2b="Balení v kelímku jako standard",
+    pb="Balení v&nbsp;kelímku je zvolené s&nbsp;ohledem na pohodlí, skladnost a snadnou manipulaci. Díky tomu jsou hotová jídla ideální pro pracovní den, cestování, školu i rychlou večeři.",
+    h_benefits="Hlavní přínosy",
+    cards=[("Rychlá příprava bez vaření", "Stačí zalít horkou vodou."), ("Žádné další nádobí", "Jídlo se připraví i&nbsp;podává přímo v&nbsp;kelímku."),
+           ("Snadné přenášení a skladování", "Kelímky se dobře skladují, přenášejí i&nbsp;vystavují."), ("Porce jako hotové jídlo", "Každý kelímek je plnohodnotná porce.")],
+    h_who="Pro koho jsou hotová jídla určena", who_lead="Jsou vhodná zejména pro:",
+    who=["zaneprázdněné zákazníky", "kanceláře a pracovní provozy", "studenty", "cestování a pobyt mimo domov"],
+    who_p="Stejně jako u ostatních produktových řad klademe důraz na stabilitu kvality, jednoduchost použití a dlouhodobou spolehlivost. Hotová jídla v&nbsp;kelímku jsou praktické řešení, které odpovídá nárokům současného životního stylu.",
     cta_title="Hotová jídla do vašeho sortimentu", cta_text="Máte zájem o&nbsp;hotová jídla CHUŤ a&nbsp;HOT&amp;GO pro svůj obchod nebo provoz? Napište nám.",
     cta_btn="Poptat hotová jídla", obor="Hotová jídla CHUŤ a HOT&GO")
+
+
+def jidla_products(lang):
+    """Kategorie a jednotlivá hotová jídla z assets/hotova-jidla.json."""
+    data = json.loads((ROOT / "assets" / "hotova-jidla.json").read_text(encoding="utf-8"))
+    en = lang == "en"
+    out = []
+    for c in data["kategorie"]:
+        badge = c.get("stitek_en" if en else "stitek", "")
+        items = "".join(f"<li>{esc(p[1] if en else p[0])}</li>" for p in c["produkty"])
+        out.append(f'<div class="hj-cat"><div class="hj-cat-head"><h3>{esc(c["nazev_en"] if en else c["nazev"])}</h3>'
+                   + (f'<span class="hj-badge">{esc(badge)}</span>' if badge else "") + "</div>"
+                   f'<p>{esc(c["popis_en"] if en else c["popis"])}</p><ul>{items}</ul></div>')
+    return f'<div class="hj-cats">{"".join(out)}</div>'
 
 
 def page_jidla(lang="cs"):
@@ -1576,13 +1597,18 @@ def page_jidla(lang="cs"):
     T = _en().JIDLA_EN if lang == "en" else JIDLA_CS
     gal = "".join(f'<li>{small_photo(f"hotgo-{i + 1}", alt)}</li>' for i, alt in enumerate(T["gal"]))
     body = (f'<section class="obor-sec b2b-split" aria-labelledby="hj-co"><div><p class="b2b-tag">{T["tag"]}</p>'
-            f'<h2 class="obor-h" id="hj-co">{T["h2"]}</h2><p class="b2b-p">{T["p"]}</p>'
+            f'<h2 class="obor-h" id="hj-co">{T["h2"]}</h2><p class="b2b-p">{T["p"]}</p><p class="b2b-p">{T["p2"]}</p>'
             + bullets(T["lead"], T["pts"]) + "</div>" + photo("produkt-hotgo", T["hero_alt"]) + "</section>"
+            f'<section class="obor-sec" aria-labelledby="hj-produkty"><h2 class="obor-h" id="hj-produkty">{T["h_prod"]}</h2>'
+            + jidla_products(lang) + "</section>"
             f'<section class="obor-sec" aria-labelledby="hj-druhy"><h2 class="obor-h" id="hj-druhy">{T["h_types"]}</h2>'
             f'<ul class="b2b-gal">{gal}</ul>'
             f'<p class="b2b-p b2b-gal-note">{T["types_p"]}</p><a class="btn btn-line" href="{form_link(T["obor"], "Vzorky")}">{T["types_btn"]}</a></section>'
             f'<section class="obor-sec" aria-labelledby="hj-b2b"><h2 class="obor-h" id="hj-b2b">{T["h_b2b"]}</h2><p class="b2b-p">{T["pb"]}</p>'
-            + cards(T["cards"]) + "</section>")
+            f'<p class="b2b-tag hj-sub">{T["h_benefits"]}</p>'
+            + cards(T["cards"]) + "</section>"
+            f'<section class="obor-sec b2b-split" aria-labelledby="hj-kdo"><div><h2 class="obor-h" id="hj-kdo">{T["h_who"]}</h2>'
+            + bullets(T["who_lead"], T["who"]) + f'</div><p class="b2b-p">{T["who_p"]}</p></section>')
     cta = cta_band("hj-cta", T["cta_title"], T["cta_text"],
                    [("btn-white", form_link(T["obor"]), T["cta_btn"]), ("btn-ghost", form_link(T["obor"], "Vzorky"), L["cta_samples"])])
     return b2b_page("hotova-jidla.html", T["title"], T["desc"], [(L["home"], ""), (T["h1"], "hotova-jidla.html")], T["h1"], T["intro"], body, cta, lang)

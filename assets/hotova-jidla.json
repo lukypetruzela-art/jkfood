@@ -1,0 +1,97 @@
+{
+  "_navod": "Hotová jídla CHUŤ a HOT&GO (stránka hotova-jidla.html). Po úpravě spusťte: python3 tools/build.py. Kategorie mají název, popis a nepovinný štítek (např. 100% bez lepku); produkty jsou dvojice [česky, anglicky]. Tvrzení typu „bez lepku“ musí odpovídat skutečnosti.",
+  "kategorie": [
+    {
+      "nazev": "Těstoviny",
+      "nazev_en": "Pasta",
+      "stitek": "100% bez lepku",
+      "stitek_en": "100% gluten-free",
+      "popis": "Instantní těstoviny v kelímku. Stačí zalít horkou vodou a během několika minut je hotové jídlo připravené k podávání.",
+      "popis_en": "Instant pasta in a cup. Just add hot water and the meal is ready to serve in a few minutes.",
+      "produkty": [
+        [
+          "Instantní bezlepkové těstoviny s boloňskou omáčkou",
+          "Instant gluten-free pasta with Bolognese sauce"
+        ],
+        [
+          "Instantní bezlepkové těstoviny s gulášovou omáčkou",
+          "Instant gluten-free pasta with goulash sauce"
+        ],
+        [
+          "Instantní bezlepkové těstoviny s omáčkou carbonara",
+          "Instant gluten-free pasta with carbonara sauce"
+        ],
+        [
+          "Instantní bezlepkové těstoviny s rajčatovo-mozzarellovou omáčkou",
+          "Instant gluten-free pasta with tomato and mozzarella sauce"
+        ]
+      ]
+    },
+    {
+      "nazev": "Rizoto",
+      "nazev_en": "Risotto",
+      "stitek": "",
+      "stitek_en": "",
+      "popis": "Instantní rizoto v kelímku. Stačí zalít horkou vodou a během několika minut je hotové jídlo připravené k podávání.",
+      "popis_en": "Instant risotto in a cup. Just add hot water and the meal is ready to serve in a few minutes.",
+      "produkty": [
+        [
+          "Rizoto s dýní a rajčaty",
+          "Risotto with pumpkin and tomatoes"
+        ],
+        [
+          "Rizoto s houbami",
+          "Mushroom risotto"
+        ]
+      ]
+    },
+    {
+      "nazev": "Kaše",
+      "nazev_en": "Porridge and mash",
+      "stitek": "",
+      "stitek_en": "",
+      "popis": "Instantní kaše v kelímku. Stačí zalít horkou vodou, promíchat a během několika minut je hotové jídlo připravené k podávání.",
+      "popis_en": "Instant porridge and mash in a cup. Just add hot water, stir, and the meal is ready to serve in a few minutes.",
+      "produkty": [
+        [
+          "Bramborová kaše s brokolicí a špenátem",
+          "Potato mash with broccoli and spinach"
+        ],
+        [
+          "Instantní bramborová kaše s brokolicí",
+          "Instant potato mash with broccoli"
+        ],
+        [
+          "Instantní bramborová kaše se špenátem",
+          "Instant potato mash with spinach"
+        ],
+        [
+          "Ovesná kaše s jablkem a skořicí",
+          "Oat porridge with apple and cinnamon"
+        ],
+        [
+          "Ovesná kaše s čokoládou",
+          "Oat porridge with chocolate"
+        ]
+      ]
+    },
+    {
+      "nazev": "Polévky",
+      "nazev_en": "Soups",
+      "stitek": "",
+      "stitek_en": "",
+      "popis": "Instantní polévky s nudlemi v kelímku. Stačí zalít horkou vodou a během několika minut je hotová polévka připravená k podávání.",
+      "popis_en": "Instant noodle soups in a cup. Just add hot water and the soup is ready to serve in a few minutes.",
+      "produkty": [
+        [
+          "Kuřecí polévka s nudlemi",
+          "Chicken noodle soup"
+        ],
+        [
+          "Rajská polévka s nudlemi",
+          "Tomato soup with noodles"
+        ]
+      ]
+    }
+  ]
+}
