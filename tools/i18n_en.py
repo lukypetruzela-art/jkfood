@@ -37,6 +37,15 @@ SUBS_EN = {
 
 # společné části všech stránek (hlavička, patička, formulář)
 COMMON = [
+    ("<b>Gastro a jídelny</b><small>Spolehlivý dodavatel pro velké kuchyně</small>", "<b>Food service</b><small>A reliable supplier for large kitchens</small>"),
+    ("<b>Snacky a pochutiny</b><small>Intenzivní chuť a efektivní aplikace</small>", "<b>Snacks</b><small>Intense flavour, efficient application</small>"),
+    ("<b>Pekařství</b><small>Funkční suroviny pro pekařskou výrobu</small>", "<b>Bakery</b><small>Functional ingredients for bakery production</small>"),
+    ("<b>Mlékárny</b><small>Stabilní chuť v mléčných výrobcích</small>", "<b>Dairy</b><small>Stable taste in dairy products</small>"),
+    ("<b>Masný průmysl</b><small>Chuť, barva a konzistence pod kontrolou</small>", "<b>Meat processing</b><small>Taste, colour and texture under control</small>"),
+    ("<b>Private label a OEM</b><small>Vývoj a výroba pod vaší značkou</small>", "<b>Private label and OEM</b><small>Development and production under your brand</small>"),
+    ('<p class="mg-h">Obory, kterým dodáváme</p>', '<p class="mg-h">Sectors we supply</p>'),
+    ("<b>Řešení pro potravinářské výrobce</b><small>Suroviny a směsi pro průmyslové aplikace.</small>", "<b>Solutions for food manufacturers</b><small>Ingredients and blends for industrial applications.</small>"),
+    ("<b>Vývoj směsi na míru</b><small>Od nápadu přes recepturu až po sériovou výrobu.</small>", "<b>Custom blend development</b><small>From idea and recipe to series production.</small>"),
     ('<html lang="cs">', '<html lang="en">'),
     ("Přeskočit na obsah", "Skip to content"),
     ("J.K.FOOD Jaroslav Kostera, úvodní stránka", "J.K.FOOD Jaroslav Kostera, home page"),
@@ -76,9 +85,17 @@ COMMON = [
 
 # úvodní stránka
 INDEX = [
+    ("<b>Nakupujete pro domácnost?</b> Naše koření a&nbsp;směsi v&nbsp;menších baleních najdete v&nbsp;e-shopu.",
+     "<b>Shopping for your household?</b> Our spices and blends in smaller packs are available in our e-shop (in Czech)."),
     ("Dáváme jídlu chuť. Od roku&nbsp;1996.", "We give food its flavour. Since 1996."),
     ("<strong>Potraviny a&nbsp;ingredience od receptury po sériovou výrobu.</strong> Koření, kořenicí směsi a&nbsp;dehydratované potraviny z&nbsp;vlastní výroby ve Větřkovicích pro potravinářský průmysl, gastro i&nbsp;retail.",
      "<strong>Foods and ingredients from recipe to series production.</strong> Spices, seasoning blends and dehydrated foods from our own plant in Větřkovice, Czech Republic, for the food industry, food service and retail."),
+    ("<h3>Gastro a jídelny</h3><p>Spolehlivý dodavatel pro velké kuchyně</p>", "<h3>Food service</h3><p>A reliable supplier for large kitchens</p>"),
+    ("<h3>Snacky a pochutiny</h3><p>Intenzivní chuť a efektivní aplikace</p>", "<h3>Snacks</h3><p>Intense flavour, efficient application</p>"),
+    ("<h3>Pekařství</h3><p>Funkční suroviny pro pekařskou výrobu</p>", "<h3>Bakery</h3><p>Functional ingredients for bakery production</p>"),
+    ("<h3>Mlékárny</h3><p>Stabilní chuť v mléčných výrobcích</p>", "<h3>Dairy</h3><p>Stable taste in dairy products</p>"),
+    ("<h3>Masný průmysl</h3><p>Chuť, barva a konzistence pod kontrolou</p>", "<h3>Meat processing</h3><p>Taste, colour and texture under control</p>"),
+    ("<h3>Private label a OEM</h3><p>Vývoj a výroba pod vaší značkou</p>", "<h3>Private label and OEM</h3><p>Development and production under your brand</p>"),
     (">Poptat vzorky a nabídku <span", ">Request samples and a quote <span"),
     (">Prohlédnout sortiment</a>", ">Browse the range</a>"),
     ('aria-label="J.K.FOOD v číslech"', 'aria-label="J.K.FOOD in numbers"'),
@@ -107,7 +124,6 @@ INDEX = [
     ("Dodáváme tam, kde se vaří ve velkém", "We supply wherever cooking happens at scale"),
     ("Obchodní zástupci ve všech krajích, vlastní doprava a&nbsp;směsi připravené přesně pro vaši výrobu.",
      "Sales representatives in every Czech region, our own delivery fleet and blends prepared precisely for your production."),
-    ('aria-label="Odběratelé"', 'aria-label="Customers"'),
     ("Čtyři způsoby, jak s&nbsp;námi spolupracovat", "Four ways to work with us"),
     ('data-more="Zobrazit všechny kategorie" data-less="Zobrazit méně"', 'data-more="Show all categories" data-less="Show less"'),
     ("<h4>Obchodní zástupce ve vašem kraji</h4>", "<h4>A sales representative in your region</h4>"),
@@ -123,7 +139,6 @@ INDEX = [
      "Prefer to meet in person? Visit us – we will discuss your needs and prepare goods for immediate collection."),
     ("Jak k&nbsp;nám <span", "How to find us <span"),
     # záložky (JS)
-    (">Domluvit spolupráci</a>", ">Discuss cooperation</a>"),
     # na míru
     ("Směs přesně pro vaši výrobu", "A blend made precisely for your production"),
     ("Máte vlastní recepturu nebo hledáte novou chuť? Vyvineme ji s&nbsp;vámi a&nbsp;vyrobíme ve Větřkovicích.",
@@ -252,23 +267,8 @@ INDEX = [
     (">Hotová jídla v kelímku CHUŤ a HOT&amp;GO<", ">CHUŤ and HOT&amp;GO ready meals in a cup<"),
     ("stačí zalít horkou vodou – kompletní jídlo za pár minut", "just add hot water – a complete meal in a few minutes"),
     ('aria-label="E-shop pro domácnosti"', 'aria-label="E-shop for households"'),
-    ("<b>Nakupujete pro domácnost?</b> Naše koření a&nbsp;směsi v&nbsp;menších baleních najdete v&nbsp;e-shopu.",
-     "<b>Shopping for your household?</b> Our spices and blends in smaller packs are available in our e-shop (in Czech)."),
     # záložky oborů (JS)
     ("'Dobrý den, jsme z oboru ' + obor + '.\\n\\n'", "'Hello, our sector: ' + obor + '.\\n\\n'"),
-    ("name: 'Masný průmysl', title: 'Chuť, barva a konzistence pod kontrolou',\n      text: 'Kořenicí a technologické směsi přizpůsobené masné výrobě a vaší technologii.',\n      pts: ['Stabilní chuť a barva', 'Navážení na výrobní dávku', 'Technologické postupy ke kombi směsím']",
-     "name: 'Meat processing', title: 'Taste, colour and texture under control',\n      text: 'Seasoning and technological blends tailored to meat production and your technology.',\n      pts: ['Stable taste and colour', 'Pre-weighed for your production batch', 'Technological procedures for combi blends']"),
-    ("name: 'Pekařství', title: 'Funkční suroviny pro pekařskou výrobu',\n      text: 'Suroviny a směsi pro rovnoměrné rozložení chuti, stabilní strukturu a jednoduchou aplikaci.',\n      pts: ['Koření a semínka do pečiva', 'Stabilní receptury', 'Opakovatelné výsledky']",
-     "name: 'Bakery', title: 'Functional ingredients for bakery production',\n      text: 'Ingredients and blends for even flavour distribution, stable structure and easy application.',\n      pts: ['Spices and seeds for baked goods', 'Stable recipes', 'Repeatable results']"),
-    ("name: 'Mlékárny', title: 'Stabilní chuť v mléčných výrobcích',\n      text: 'Suroviny a směsi tam, kde je důležitá jemnost chuti, stabilita při zpracování a kontrola složení.',\n      pts: ['Pro různé teplotní režimy', 'Konzistentní senzorický výsledek', 'Sušená zelenina a bylinky']",
-     "name: 'Dairy', title: 'Stable taste in dairy products',\n      text: 'Ingredients and blends where delicate flavour, processing stability and control of composition matter.',\n      pts: ['For various temperature regimes', 'Consistent sensory result', 'Dried vegetables and herbs']"),
-    ("name: 'Snacky a pochutiny', title: 'Intenzivní chuť a efektivní aplikace',\n      text: 'Směsi pro rychlou aplikaci a rovnoměrné ochucení snacků a pochutin.',\n      pts: ['Efektivní výroba', 'Stabilní chuťový profil', 'Minimální rozdíly mezi šaržemi']",
-     "name: 'Snacks', title: 'Intense flavour, efficient application',\n      text: 'Blends for fast application and even seasoning of snacks.',\n      pts: ['Efficient production', 'Stable flavour profile', 'Minimal batch-to-batch variation']"),
-    ("name: 'Gastro a jídelny', title: 'Spolehlivý dodavatel pro velké kuchyně',\n      text: 'Bujóny, polévky, omáčky, koření a sušená zelenina v gastro baleních pro jídelny, restaurace i catering.',\n      pts: ['Gastro balení', 'Dodávky vlastní dopravou', 'Obchodní zástupce ve vašem kraji']",
-     "name: 'Food service', title: 'A reliable supplier for large kitchens',\n      text: 'Stocks, soups, sauces, spices and dried vegetables in catering packs for canteens, restaurants and caterers.',\n      pts: ['Catering packs', 'Delivery by our own transport', 'A sales representative in your region']"),
-    ("name: 'Private label a OEM', title: 'Vývoj a výroba pod vaší značkou',\n      text: 'Pro průmyslové a obchodní partnery vyvíjíme receptury, optimalizujeme je pro výrobu a dlouhodobě dodáváme.',\n      pts: ['Technické konzultace', 'Standardizace výroby', 'Logistická podpora']",
-     "name: 'Private label and OEM', title: 'Development and production under your brand',\n      text: 'For industrial and retail partners we develop recipes, optimise them for production and supply long-term.',\n      pts: ['Technical consultations', 'Production standardisation', 'Logistics support']"),
-    (">Více pro váš obor <span", ">More for your sector <span"),
 ]
 
 # katalog (sortiment)

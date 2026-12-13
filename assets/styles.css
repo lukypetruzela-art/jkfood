@@ -12,7 +12,7 @@
   --ink:#1F1A19;
   --muted:#675D5B;
   --line:#ECE3E2;
-  --blush:#FBF4F3;
+  --blush:#F7F3F0;
   --paper:#FFFFFF;
   --drop:999px 999px 999px 0;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -1097,3 +1097,45 @@ body.has-enq .mcta{display:none}
 .pil-ic{transition:transform .4s var(--ease)}.pil:hover .pil-ic{transform:rotate(-8deg) scale(1.08)}
 @media (max-width:760px){.home .pillars{padding-top:36px}.pil-head{margin-bottom:20px}}
 @media (prefers-reduced-motion:reduce){.pil-grid>li.reveal.rv-pre{opacity:1;transform:none}}
+
+/* ================= NÁVRH DESIGNU: fotodlaždice oborů, mega menu, klidnější paleta ================= */
+.seg{background:#fff}
+.otiles{margin-top:clamp(28px,3.5vw,48px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.otile{position:relative;isolation:isolate;display:flex;align-items:flex-end;grid-column:span 2;min-height:clamp(260px,25vw,340px);border-radius:36px 36px 36px 0;overflow:hidden;color:#fff;text-decoration:none}
+.otile.big{grid-column:span 4}.otile.half{grid-column:span 3}
+.otile picture,.otile img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.otile img{object-fit:cover;transition:transform .9s var(--ease)}
+.otile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(18,12,11,.88) 0%,rgba(18,12,11,.35) 52%,rgba(18,12,11,.04) 100%);transition:opacity .4s}
+.otile:hover img{transform:scale(1.07)}
+.ot-txt{display:block;width:100%;padding:clamp(20px,2vw,28px)}
+.otile h3{font-family:var(--font-head);font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.1;letter-spacing:-.02em}
+.otile p{margin-top:8px;font-size:15.5px;color:rgba(255,255,255,.85);max-width:32ch;transition:transform .4s var(--ease)}
+.ot-go{position:absolute;top:20px;right:20px;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px 999px 999px 0;background:#fff;color:var(--red);transition:transform .4s var(--ease),background-color .3s,color .3s}
+.otile:hover .ot-go,.otile:focus-visible .ot-go{background:var(--red);color:#fff;transform:translate(3px,-3px)}
+.otile:hover p{transform:translateY(-2px)}
+@media (max-width:900px){.otiles{grid-template-columns:repeat(2,minmax(0,1fr))}.otile,.otile.big,.otile.half{grid-column:span 1}.otile{min-height:260px}}
+@media (max-width:560px){.otiles{grid-template-columns:1fr;gap:14px}.otile{min-height:230px;border-radius:28px 28px 28px 0}.ot-go{width:40px;height:40px}}
+.otile.in-pre{opacity:0;transform:translateY(40px)}
+.otile{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media (prefers-reduced-motion:reduce){.otile.in-pre{opacity:1;transform:none}}
+
+/* mega menu Průmysl (jen počítač) */
+.navmega{display:contents}
+.mega{display:none}
+@media (min-width:1181px){
+  .navmega{display:flex;align-items:center;height:84px}
+  .mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 34px 60px -34px rgba(31,26,25,.4)}
+  .navmega:hover .mega,.navmega:focus-within .mega{display:block;animation:megaIn .28s var(--ease)}
+  .mega-in{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:32px;padding-top:30px;padding-bottom:34px;height:auto!important;align-items:stretch!important}
+  .mg-h{font-family:var(--font-head);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+  .mg-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .mg-list b{display:block;font-family:var(--font-head);font-weight:600;font-size:18px;letter-spacing:-.01em}
+  .mg-list small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+  .mg-list a:hover b{color:var(--red)}.mg-list .i-next{color:var(--red);transition:transform .3s var(--ease)}.mg-list a:hover .i-next{transform:translateX(4px)}
+  .mg-card{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:290px;border-radius:30px 30px 30px 0;overflow:hidden;color:#fff;text-decoration:none}
+  .mg-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+  .mg-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(18,12,11,.86),rgba(18,12,11,.08) 68%)}
+  .mg-card:hover img{transform:scale(1.06)}
+  .mg-card span{padding:22px 24px}.mg-card b{display:block;font-family:var(--font-head);font-weight:600;font-size:21px;line-height:1.15}.mg-card small{display:block;margin-top:6px;font-size:15px;color:rgba(255,255,255,.85)}
+}
+@keyframes megaIn{from{opacity:0;transform:translateY(-8px)}}
