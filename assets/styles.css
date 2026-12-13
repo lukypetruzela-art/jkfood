@@ -1070,3 +1070,14 @@ body.has-enq .mcta{display:none}
 .hj-sub{margin-top:28px}
 @media (max-width:760px){.hj-cats{grid-template-columns:1fr}}
 .b2b-gal-note{margin-top:16px}
+
+/* ---------- úvod: pruh s fakty ve skle, výraznější hlavní tlačítko ---------- */
+.vhero-ctas .btn{min-height:58px;padding-inline:28px;font-size:18px}
+.vhero-proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(32px,4vw,56px);border:1px solid rgba(255,255,255,.2);border-radius:28px 28px 28px 0;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);list-style:none;padding:0}
+.vhero-proof li{padding:20px 26px}
+.vhero-proof li+li{border-left:1px solid rgba(255,255,255,.16)}
+.vhero-proof b{display:block;font-family:var(--font-head);font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1;letter-spacing:-.02em}
+.vhero-proof span{display:block;margin-top:6px;font-size:14.5px;color:rgba(255,255,255,.78)}
+@media (max-width:900px){.vhero-proof{grid-template-columns:repeat(2,1fr)}.vhero-proof li:nth-child(3){border-left:0}.vhero-proof li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}}
+@media (max-width:760px){.vhero-ctas .btn{width:100%;justify-content:center}.vhero-proof li{padding:14px 16px}.vhero-proof span{font-size:13px}.vhero{padding-bottom:40px}}
+@media (min-width:761px){.vhero h1{font-size:clamp(44px,5.6vw,88px)}.vhero{padding-top:clamp(40px,4vw,64px);padding-bottom:clamp(110px,9vw,150px)}.vhero-proof{margin-top:clamp(24px,3vw,40px)}}
