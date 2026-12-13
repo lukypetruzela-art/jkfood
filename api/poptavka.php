@@ -19,6 +19,8 @@ require __DIR__ . '/lib/PHPMailer/SMTP.php';
 
 const TYPES = ['Nabídku sortimentu', 'Vzorky', 'Vývoj směsi na míru', 'Něco jiného'];
 const MIN_FILL_SECONDS = 3;      // rychlejší vyplnění = robot
+const MAX_ATTACHMENT = 5 * 1024 * 1024;     // největší povolená příloha (5 MB)
+const ATTACHMENT_EXT = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'odt', 'ods', 'csv', 'txt', 'jpg', 'jpeg', 'png'];
 const RATE_WINDOW = 600;         // 10 minut
 
 $wantsJson = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
@@ -80,6 +82,11 @@ if ($origin !== '' && !in_array(rtrim($origin, '/'), $cfg['allowed_origins'], tr
     respond(403, ['ok' => false, 'message' => t('Nepovolený původ požadavku.', 'Request origin not allowed.')], $wantsJson);
 }
 
+// příliš velký požadavek: PHP zahodí celé tělo (včetně polí), proto se pozná podle prázdného $_POST
+if (!$_POST && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0 && stripos($_SERVER['CONTENT_TYPE'] ?? '', 'multipart/') !== false) {
+    respond(413, ['ok' => false, 'message' => t('Příloha je příliš velká (nejvýše 5 MB).', 'The attachment is too large (5 MB at most).'), 'errors' => ['attachment' => t('Soubor je příliš velký (nejvýše 5 MB).', 'The file is too large (5 MB at most).')]], $wantsJson);
+}
+
 // ---------- data ----------
 $in = $_POST;
 if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== false) {
@@ -118,6 +125,8 @@ $email   = line($get('email'), 200);
 $tel     = line($get('tel'), 40);
 $type    = line($get('type'), 60);
 $product = line($get('produkt'), 160);
+$sector  = line($get('sector'), 120);
+$volume  = line($get('volume'), 80);
 $message = text($get('message'), 5000);
 
 $errors = [];
@@ -136,6 +145,31 @@ if ($message === '') {
 if (!in_array($type, TYPES, true)) {
     $type = 'Něco jiného';
 }
+
+// příloha (nepovinná): receptura, specifikace… – kontrola přípony, velikosti a obsahu, nikam se neukládá, jen se připojí k e-mailu
+$attachment = null;
+$file = $_FILES['attachment'] ?? null;
+if (is_array($file) && ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+    $tooBig = t('Soubor je příliš velký (nejvýše 5 MB).', 'The file is too large (5 MB at most).');
+    if (in_array($file['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || (int) $file['size'] > MAX_ATTACHMENT) {
+        $errors['attachment'] = $tooBig;
+    } elseif ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file((string) $file['tmp_name'])) {
+        $errors['attachment'] = t('Soubor se nepodařilo nahrát, zkuste to prosím znovu.', 'The file could not be uploaded, please try again.');
+    } else {
+        $orig = preg_replace('/[^A-Za-z0-9._ \-]+/', '_', basename((string) $file['name'])) ?: 'priloha';
+        $orig = mb_substr($orig, -100);
+        $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
+        $mime = function_exists('mime_content_type') ? (string) @mime_content_type($file['tmp_name']) : '';
+        $executable = $mime !== '' && preg_match('#^(text/x-php|text/html|application/x-httpd-php|application/x-dosexec|application/x-executable|application/x-sh|application/javascript)#', $mime);
+        $isPdf = $ext !== 'pdf' || strncmp((string) file_get_contents($file['tmp_name'], false, null, 0, 5), '%PDF-', 5) === 0;
+        if (!in_array($ext, ATTACHMENT_EXT, true) || $executable || !$isPdf) {
+            $errors['attachment'] = t('Tento typ souboru nelze přiložit. Povoleno: PDF, Word, Excel, obrázek.', 'This file type cannot be attached. Allowed: PDF, Word, Excel, image.');
+        } else {
+            $attachment = ['path' => $file['tmp_name'], 'name' => $orig, 'size' => (int) $file['size']];
+        }
+    }
+}
+
 if ($errors) {
     respond(422, ['ok' => false, 'message' => t('Zkontrolujte prosím označená pole.', 'Please check the highlighted fields.'), 'errors' => $errors], $wantsJson);
 }
@@ -178,6 +212,9 @@ $rows = [
     'Telefon'    => $tel,
     'Zájem o'    => $type,
     'Výrobek'    => $product,
+    'Obor / výroba' => $sector,
+    'Odhadovaný objem' => $volume,
+    'Příloha'    => $attachment ? $attachment['name'] . ' (' . max(1, (int) round($attachment['size'] / 1024)) . ' kB)' : '',
     'Jazyk'      => $lang === 'en' ? 'angličtina (odpovězte anglicky)' : '',
 ];
 $plain = "Nová poptávka z webu kostera.cz\n\n";
@@ -203,6 +240,9 @@ try {
         $m->addAddress($to);
     }
     $m->addReplyTo($email, $name);
+    if ($attachment) {
+        $m->addAttachment($attachment['path'], $attachment['name']);
+    }
     $m->Subject = $subject;
     $m->isHTML(true);
     $m->Body    = $html;

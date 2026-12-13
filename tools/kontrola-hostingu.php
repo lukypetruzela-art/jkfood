@@ -31,6 +31,12 @@ $disabled = array_map('trim', explode(',', (string) ini_get('disable_functions')
 check('PHP', 'Síťové připojení (fsockopen)', function_exists('fsockopen') && !in_array('fsockopen', $disabled, true),
       'odesílání e-mailů přes SMTP', 'Hosting má zakázanou funkci fsockopen/stream_socket_client – bez ní nejde SMTP.');
 
+check('PHP', 'Nahrávání souborů (příloha poptávky)', (bool) ini_get('file_uploads'), 'zapnuto', 'Požádejte hosting o zapnutí file_uploads.');
+$toBytes = static function (string $v): int { $n = (int) $v; $u = strtolower(substr(trim($v), -1)); return $u === 'g' ? $n * 1073741824 : ($u === 'm' ? $n * 1048576 : ($u === 'k' ? $n * 1024 : $n)); };
+$up = min($toBytes((string) ini_get('upload_max_filesize')), $toBytes((string) ini_get('post_max_size')) ?: PHP_INT_MAX);
+check('PHP', 'Největší příloha alespoň 5 MB', $up >= 5 * 1048576, 'upload_max_filesize ' . ini_get('upload_max_filesize') . ', post_max_size ' . ini_get('post_max_size'),
+      'Zvyšte upload_max_filesize a post_max_size na alespoň 6M (v administraci hostingu nebo v .user.ini).');
+
 // --- server
 $soft = (string) ($_SERVER['SERVER_SOFTWARE'] ?? 'neznámý');
 $htaccessServer = (bool) preg_match('/apache|litespeed/i', $soft);

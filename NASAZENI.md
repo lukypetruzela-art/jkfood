@@ -11,6 +11,7 @@
 | **SPF a DKIM** záznamy v DNS pro odesílající schránku | aby poptávky nepadaly do spamu |
 | **Zápis PHP do složky `api/data/`** | administrace kariéry tam ukládá data a zálohy |
 | Přístup přes **FTP/SFTP** (nebo Git) | nahrání souborů |
+| PHP: nahrávání souborů alespoň **6 MB** (`upload_max_filesize`, `post_max_size`) | příloha poptávky (receptura, specifikace) |
 | Databáze **není potřeba** | |
 
 Pokud hosting běží na **nginx** místo Apache, je potřeba převést pravidla z `.htaccess` do konfigurace serveru (správce hostingu).

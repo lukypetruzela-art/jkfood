@@ -13,5 +13,6 @@ rc=0
 python3 tools/tests/lint.py || rc=1
 node tools/tests/smoke.js || rc=1
 node tools/tests/catalog.js || rc=1
+node tools/tests/home.js || rc=1
 [ $rc -eq 0 ] && echo "VŠE V POŘÁDKU" || echo "NĚCO SELHALO"
 exit $rc

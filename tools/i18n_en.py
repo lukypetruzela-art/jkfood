@@ -49,6 +49,7 @@ COMMON = [
     (">Náš tým</a>", ">Our team</a>"),
     (">Kontakt</a>", ">Contact</a>"),
     (">Kvalita a bezpečnost</a>", ">Quality and safety</a>"),
+    ('aria-label="Zavolat +420 556 310 205"', 'aria-label="Call +420 556 310 205"'),
     (">Ke stažení</a>", ">Downloads</a>"),
     (">O firmě <span", ">Company <span"),
     ("<h3>Sortiment</h3>", "<h3>Products</h3>"),
@@ -108,10 +109,11 @@ INDEX = [
      "Sales representatives in every Czech region, our own delivery fleet and blends prepared precisely for your production."),
     ('aria-label="Odběratelé"', 'aria-label="Customers"'),
     ("Čtyři způsoby, jak s&nbsp;námi spolupracovat", "Four ways to work with us"),
+    ('data-more="Zobrazit všechny kategorie" data-less="Zobrazit méně"', 'data-more="Show all categories" data-less="Show less"'),
     ("<h4>Obchodní zástupce ve vašem kraji</h4>", "<h4>A sales representative in your region</h4>"),
     ("Naši zástupci působí ve všech regionech Česka a&nbsp;zásobují školy, školky, nemocnice, domovy pro seniory i&nbsp;restaurace. Zboží dovezeme vlastní dopravou do 5&nbsp;pracovních dnů.",
      "Our representatives cover every region of the Czech Republic and supply schools, kindergartens, hospitals, care homes and restaurants. We deliver with our own transport within 5 working days."),
-    ("Najít zástupce <span", "Find a representative <span"),
+    ("Kontaktovat obchod <span", "Contact our sales team <span"),
     ("<h4>Specialisté pro potravinářský průmysl</h4>", "<h4>Specialists for the food industry</h4>"),
     ("Vývoj směsí, aplikace koření a&nbsp;dehydratovaných surovin do výroby a&nbsp;veškerá technická i&nbsp;administrativní podpora.",
      "Blend development, application of spices and dehydrated ingredients in your production, and full technical and administrative support."),
@@ -136,7 +138,6 @@ INDEX = [
     ("Poznejte náš tým <span", "Meet our team <span"),
     ("Jaroslav Kostera zakládá firmu a&nbsp;vyrábí koření podle vlastních receptur.", "Jaroslav Kostera founds the company and makes spices to his own recipes."),
     ("Vzniká společnost Jaroslav Kostera, J.K.FOOD s.r.o.", "The company Jaroslav Kostera, J.K.FOOD s.r.o. is established."),
-    ("<div class=\"y\">[rok]</div><p>[Doplnit milník, např. nový výrobní závod ve Větřkovicích.]</p>", "<div class=\"y\">[year]</div><p>[Milestone to be added, e.g. a new production plant in Větřkovice.]</p>"),
     ("<div class=\"y\">Dnes</div><p>Přes 100 zaměstnanců a&nbsp;odběratelé po celé České republice i&nbsp;v&nbsp;zahraničí.</p>",
      "<div class=\"y\">Today</div><p>More than 100 employees and customers across the Czech Republic and abroad.</p>"),
     # e-shop
@@ -172,6 +173,14 @@ INDEX = [
     ("<option>Vývoj směsi na míru</option>", '<option value="Vývoj směsi na míru">A custom blend</option>'),
     ("<option>Něco jiného</option>", '<option value="Něco jiného">Something else</option>'),
     ('Zpráva <span class="req"', 'Message <span class="req"'),
+    ('<label for="f-sector">Obor / typ výroby <span class="opt">(nepovinné)</span></label>', '<label for="f-sector">Sector / type of production <span class="opt">(optional)</span></label>'),
+    ('placeholder="např. masná výroba, pekárna, jídelna"', 'placeholder="e.g. meat processing, bakery, canteen"'),
+    ('<label for="f-volume">Odhadovaný objem <span class="opt">(nepovinné)</span></label>', '<label for="f-volume">Estimated volume <span class="opt">(optional)</span></label>'),
+    ('placeholder="např. 500 kg měsíčně"', 'placeholder="e.g. 500 kg per month"'),
+    ('<label for="f-file">Příloha <span class="opt">(nepovinné)</span></label>', '<label for="f-file">Attachment <span class="opt">(optional)</span></label>'),
+    ('Receptura nebo specifikace: PDF, Word, Excel nebo obrázek, do 5&nbsp;MB.', 'Recipe or specification: PDF, Word, Excel or image, up to 5&nbsp;MB.'),
+    ("'Soubor je příliš velký (nejvýše 5 MB).'", "'The file is too large (5 MB at most).'"),
+    ("'Tento typ souboru nelze přiložit. Povoleno: PDF, Word, Excel, obrázek.'", "'This file type cannot be attached. Allowed: PDF, Word, Excel, image.'"),
     ('<label for="f-web">Nevyplňujte</label>', '<label for="f-web">Leave empty</label>'),
     ('<input type="hidden" name="produkt" id="f-prod">', '<input type="hidden" name="produkt" id="f-prod">\n          <input type="hidden" name="lang" value="en">'),
     ('<span class="lbl">Odeslat poptávku</span>', '<span class="lbl">Send enquiry</span>'),
@@ -390,6 +399,7 @@ PRUMYSL_EN = dict(
     p="For industrial producers we supply dehydrated ingredients, seasoning and technological blends that allow precise dosing, stable taste and easy integration into production lines. Every solution is adapted to the specific technology, production process and desired result.",
     lead="Our solutions help to:", pts=["reduce dependence on seasonal raw materials", "simplify production processes", "ensure the same quality across batches"],
     alt="A worker with orange pasta on a production line", sectors="Sectors we supply",
+    gal_h="From our production and warehouse", gal=["A forklift in a warehouse aisle", "Paper sacks of ingredients on pallets", "A worker operating a packaging machine"],
     cta_title="Contact for industrial partners",
     cta_text="Do you have specific requirements or are you looking for a reliable supplier for your production? We will be glad to discuss the options with you.",
     obor="Industry")
@@ -403,6 +413,7 @@ VYVOJ_EN = dict(
     p="We develop every product with its real use in mind – in production, food service and retail. We monitor technological behaviour, sensory properties and the repeatability of the result. We do not develop for the drawer, but for production.",
     lead="We focus in particular on:", pts=["taste, aroma and colour stability", "homogeneity of blends and batch stability", "dosing, flowability and miscibility", "product behaviour during processing and storage"],
     alt="A laboratory technician weighing a blend sample on a laboratory scale",
+    gal_h="From our development", gal=["A laboratory technician at a lab bench, shelves of boxes behind", "Gloved hands mixing a seasoning blend in a bowl", "A laboratory technician weighing a blend sample, sample containers in front"],
     h2b="Custom development and cooperation",
     pb="We work with manufacturers, food service and private label partners. We create new products and adjust existing recipes to a specific brief, technology and target price.",
     cards=[("Custom blend development", "A new flavour based on your brief and technology."),
@@ -422,6 +433,7 @@ JIDLA_EN = dict(
     p="The CHUŤ and HOT&amp;GO ready meals in a cup are designed for quick and simple preparation. Just add hot water and the meal is ready in a few minutes – at home, at work or on the go.",
     lead="Every cup:", pts=["is a complete ready meal", "has a clear and simple preparation method", "gives the same taste every time", "needs no extra ingredients or equipment"],
     hero_alt="HOT&amp;GO cups on the conveyor of a production line", h_types="From our production",
+    types_p="We will be glad to send you the current varieties, weights and packaging.", types_btn="Request the range overview",
     gal=["HOT&amp;GO Apple &amp; Cinnamon Porridge cup on the conveyor before sealing",
          "A HOT&amp;GO cup at the end of a production line tunnel", "A finished HOT&amp;GO cup in the line's inspection unit"],
     h_b2b="For trade partners",
@@ -448,7 +460,7 @@ LEGAL_EN = {
              '<a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a>, <a href="tel:+420556310205">+420 556 310 205</a>.</p>'),
             ("What data we process and why",
              "<h3>Enquiry form and direct contact</h3>"
-             "<p>Name, company, e-mail, phone, your message and, where relevant, the product or sector you are interested in.</p>"
+             "<p>Name, company, e-mail, phone, your message and, where relevant, the product, sector, estimated volume and any file you attach (e.g. a recipe or specification). We do not store the attachment on the server; it is only attached to the e-mail that reaches us.</p>"
              "<ul><li><b>Purpose:</b> handling your enquiry, preparing an offer and follow-up communication.</li>"
              "<li><b>Legal basis:</b> steps prior to entering into a contract at your request (Art. 6(1)(b) GDPR) and our legitimate "
              "interest in answering your question (Art. 6(1)(f) GDPR).</li></ul>"

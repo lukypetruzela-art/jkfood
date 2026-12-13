@@ -21,6 +21,11 @@ Statický web (HTML, CSS, JS) generovaný skriptem v Pythonu, s PHP jen pro popt
 | `download/`, `assets/ke-stazeni.json` | soubory ke stažení (katalog, certifikáty…) a jejich seznam, návod v `download/README.md` |
 | `en/`, `sortiment*.html`, `prumysl.html`, obory, `nas-tym.html`, `kariera.html`… | **vygenerované** – neupravovat ručně |
 
+## Zástupné části
+
+Reference, jména v týmu, ukázková pozice v Kariéře a nedoplněná tvrzení na stránce Kvalita a bezpečnost se na webu **nezobrazují**.
+Kontrola, co firmě ještě chybí: `JK_ZASTUPNE=1 python3 tools/build.py` je zobrazí (po kontrole znovu `python3 tools/build.py`).
+
 ## Úpravy
 
 1. Upravte zdroj (`index.html`, `assets/styles.css`, data v `assets/` nebo texty v `tools/`).
@@ -40,8 +45,8 @@ Potřeba: Python 3.10+ s knihovnami `Pillow` (fotky AVIF) a `fontTools` (jen př
 tools/tests/run.sh
 ```
 
-Spustí tři kontroly: statickou (`lint.py`: title, popisy, odkazy, sitemap), běhovou (`smoke.js`: všech 39 stránek v počítači
-i mobilu bez chyb) a funkční test katalogu (`catalog.js`: hledání, filtry, stránkování, poptávka). Potřeba je `playwright`
+Spustí čtyři kontroly: statickou (`lint.py`: title, popisy, odkazy, sitemap), běhovou (`smoke.js`: všech 39 stránek v počítači
+i mobilu bez chyb) funkční test katalogu (`catalog.js`: hledání, filtry, stránkování, poptávka) a úvodní stránky (`home.js`: sbalené seznamy na mobilu, formulář s přílohou). Potřeba je `playwright`
 (`npm i -g playwright && npx playwright install chromium`).
 
 ## Návody

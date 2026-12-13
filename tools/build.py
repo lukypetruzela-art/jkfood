@@ -21,6 +21,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
+# Zástupné části (reference, jména v týmu, ukázková pozice, nedoplněné texty) se na webu NEzobrazují.
+# Zobrazí je (žlutě/jako zástupné) příkaz:  JK_ZASTUPNE=1 python3 tools/build.py   – hodí se pro kontrolu, co firmě ještě chybí.
+import os
+SHOW_PLACEHOLDERS = os.environ.get("JK_ZASTUPNE") == "1"
 SITE = "https://www.kostera.cz"          # ostrá adresa webu (kanonické URL, sitemap, sociální sítě)
 TODAY = datetime.date.today().isoformat()
 
@@ -625,7 +629,7 @@ def render_faq(lang="cs"):
           <h2 class="h2" id="faq-title">{esc(d["nadpis"])}</h2>
           <p class="intro">{intro}</p>
         </div>
-        <div class="faq">{items}</div>
+        <div class="faq" data-collapse data-more="{'Zobrazit všechny otázky' if lang == 'cs' else 'Show all questions'}" data-less="{'Zobrazit méně' if lang == 'cs' else 'Show less'}">{items}</div>
       </div>"""
 
 
@@ -656,6 +660,9 @@ def build_index(v):
     s = re.sub(r"<!-- FOOTCATS:START -->.*?<!-- FOOTCATS:END -->", lambda m: f"<!-- FOOTCATS:START -->{foot}<!-- FOOTCATS:END -->", s, flags=re.S)
     s = re.sub(r"<!-- FAQ:START -->.*?<!-- FAQ:END -->", lambda m: f"<!-- FAQ:START -->\n{render_faq('cs')}\n<!-- FAQ:END -->", s, flags=re.S)
     s = re.sub(r"<!-- REFERENCE:START -->.*?<!-- REFERENCE:END -->", lambda m: f"<!-- REFERENCE:START -->\n{render_refs()}\n<!-- REFERENCE:END -->", s, flags=re.S)
+    refs = json.loads((ROOT / "assets" / "reference.json").read_text(encoding="utf-8"))["polozky"]
+    hide = not SHOW_PLACEHOLDERS and not any(not r["nazev"].strip().startswith("[") for r in refs)    # samé zástupné → sekce se skryje
+    s = re.sub(r'(<section class="block refs" id="reference")( hidden)?', lambda m: m.group(1) + (" hidden" if hide else ""), s, count=1)
     s = re.sub(r'(assets/(?:styles\.css|products\.js))\?v=\w+', rf"\1?v={v}", s)
     # rychlost: úvodní fotka se začne stahovat hned a styly jsou přímo ve stránce (odpadá blokující požadavek)
     css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8").replace("url(fonts/", "url(assets/fonts/")
@@ -836,7 +843,12 @@ def build_team(v):
         return "".join(bits)
 
     groups = []
-    for i, g in enumerate(data["skupiny"]):
+    shown = []
+    for g in data["skupiny"]:
+        people = [x for x in g["lide"] if SHOW_PLACEHOLDERS or not placeholder(x.get("jmeno", ""))]
+        if people:
+            shown.append({**g, "lide": people})
+    for i, g in enumerate(shown):
         gid = f"tym-{i + 1}"
         groups.append(f'<section class="team-grp" aria-labelledby="{gid}"><div class="team-grp-head"><h2 id="{gid}">{esc(g["nazev"])}</h2>'
                       + (f'<p>{nbsp(esc(g["popis"]))}</p>' if g.get("popis") else "") + "</div>"
@@ -868,7 +880,7 @@ def jobs_count(n):
 CAREER_JS = r"""(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nb=s=>E(s).replace(/ ([aikosuvzAIKOSUVZ]) /g,' $1&nbsp;');
 fetch('api/kariera.php',{cache:'no-store'}).then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null).then(d=>{if(!d||!Array.isArray(d.pozice))return;
-const mail=d.kontakt_email,act=d.pozice.filter(j=>j.aktivni!==false),n=act.length;
+const mail=d.kontakt_email,act=d.pozice.filter(j=>j.aktivni!==false&&j.nazev.trim().indexOf('[')!==0),n=act.length;
 const intro=document.querySelector('.cat-head .intro');if(intro&&d.intro)intro.innerHTML=nb(d.intro);
 const why=document.querySelector('.career-why .why');if(why&&Array.isArray(d.proc))why.innerHTML=d.proc.map(w=>'<li><h3>'+E(w.nadpis)+'</h3><p>'+nb(w.text)+'</p></li>').join('');
 document.getElementById('jobsCount').textContent=n?n+' '+(n<=4?'pozice':'pozic')+' · klikněte pro podrobnosti':'Žádná volná pozice';
@@ -913,7 +925,7 @@ def build_career(v):
     mail = data["kontakt_email"]
     why = "".join(f'<li><h3>{esc(w["nadpis"])}</h3><p>{nbsp(esc(w["text"]))}</p></li>' for w in data["proc"])
     jobs = []
-    active = [j for j in data["pozice"] if j.get("aktivni", True)]   # skryté pozice se nezobrazují
+    active = [j for j in data["pozice"] if j.get("aktivni", True) and (SHOW_PLACEHOLDERS or not j["nazev"].strip().startswith("["))]   # skryté a zástupné pozice se nezobrazují
     for i, j in enumerate(active):
         tags = "".join(f"<span>{esc(t)}</span>" for t in j.get("stitky", []))
         cols = []
@@ -1395,10 +1407,16 @@ def photo(src, alt, cls="b2b-photo"):
     return (f'<figure class="{cls}"><picture><source srcset="img/{src}-600.webp 600w, img/{src}-800.webp 800w, img/{src}-1000.webp 1000w" sizes="(max-width:900px) 92vw, 560px" type="image/webp">'
             f'<img src="img/{src}.jpg" alt="{alt}" width="1000" height="800" decoding="async"></picture></figure>')
 
-def small_photo(src, alt, sizes="(max-width:560px) 46vw, 260px"):
-    """Menší fotka (480 a 720 px) do mřížky."""
+def small_photo(src, alt, sizes="(max-width:560px) 46vw, 260px", ratio=(4, 5)):
+    """Menší fotka (480 a 720 px) do mřížky; poměr stran 4:5 (na výšku) nebo 4:3."""
     return (f'<figure class="b2b-sm"><picture><source srcset="img/{src}-480.webp 480w, img/{src}-720.webp 720w" sizes="{sizes}" type="image/webp">'
-            f'<img src="img/{src}.jpg" alt="{alt}" width="720" height="900" loading="lazy" decoding="async"></picture></figure>')
+            f'<img src="img/{src}.jpg" alt="{alt}" width="720" height="{720 * ratio[1] // ratio[0]}" loading="lazy" decoding="async"></picture></figure>')
+
+
+def gallery(prefix, alts, heading, hid):
+    """Pás tří fotek (4:3) s nadpisem pro stránky Průmysl a Výzkum a vývoj."""
+    items = "".join(f'<li>{small_photo(f"{prefix}-{i + 1}", a, "(max-width:560px) 46vw, 380px", (4, 3))}</li>' for i, a in enumerate(alts))
+    return f'<section class="obor-sec" aria-labelledby="{hid}"><h2 class="obor-h" id="{hid}">{heading}</h2><ul class="b2b-gal wide">{items}</ul></section>'
 
 
 SPECULATION = ('<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},'
@@ -1474,6 +1492,7 @@ PRUMYSL_CS = dict(
     p="Pro průmyslové provozy dodáváme dehydratované suroviny, kořenicí a&nbsp;technologické směsi, které umožňují přesné dávkování, stabilní chuť a&nbsp;snadné zapojení do výrobních linek. Každé řešení přizpůsobujeme konkrétní technologii, výrobnímu procesu a&nbsp;požadovanému výsledku.",
     lead="Naše řešení pomáhají:", pts=["snížit závislost na sezónních surovinách", "zjednodušit výrobní procesy", "zajistit stejnou kvalitu napříč šaržemi"],
     alt="Pracovnice u oranžových těstovin na výrobní lince", sectors="Obory, kterým dodáváme",
+    gal_h="Z naší výroby a skladu", gal=["Vysokozdvižný vozík v regálové uličce skladu", "Papírové pytle se surovinou na paletách", "Pracovnice obsluhuje balicí stroj"],
     cta_title="Kontakt pro průmyslové partnery",
     cta_text="Máte konkrétní požadavky nebo hledáte spolehlivého dodavatele pro výrobu? Rádi s&nbsp;vámi projdeme možnosti spolupráce.",
     obor="Průmysl")
@@ -1489,6 +1508,7 @@ def page_prumysl(lang="cs"):
             + bullets(T["lead"], T["pts"]) + "</div>" + photo("pilir-prumysl", T["alt"]) + "</section>"
             f'<section class="obor-sec" aria-labelledby="pr-obory"><h2 class="obor-h" id="pr-obory">{T["sectors"]}</h2>'
             f'<ul class="vsort-list b2b-obory">{tiles}</ul></section>'
+            + gallery("prum", T["gal"], T["gal_h"], "pr-gal")
             + why_html(lang) + steps5_html(lang))
     cta = cta_band("pr-cta", T["cta_title"], T["cta_text"],
                    [("btn-white", form_link(T["obor"]), L["cta_enquire"]), ("btn-ghost", "tel:+420556310205", "+420 556 310 205")])
@@ -1504,6 +1524,7 @@ VYVOJ_CS = dict(
     p="Každý výrobek vyvíjíme s&nbsp;ohledem na jeho skutečné použití – ve výrobě, gastronomii i&nbsp;retailu. Sledujeme technologické chování, senzoriku i&nbsp;opakovatelnost výsledku. Nevyvíjíme do šuplíku, ale pro výrobu.",
     lead="Zaměřujeme se zejména na:", pts=["chuť, vůni a stálost barvy", "homogenitu směsí a stabilitu šarží", "dávkování, sypkost a mísitelnost", "chování výrobku při zpracování a skladování"],
     alt="Laborantka odvažuje vzorek směsi na laboratorní váze",
+    gal_h="Z našeho vývoje", gal=["Laborantka při práci u laboratorního stolu, v pozadí regály s krabicemi", "Ruce v rukavicích míchají kořenicí směs v misce", "Laborantka odvažuje vzorek směsi, před ní nádoby se vzorky"],
     h2b="Vývoj na míru a&nbsp;spolupráce",
     pb="Spolupracujeme s&nbsp;výrobci, gastronomií i&nbsp;partnery pro private label. Připravujeme nové výrobky a&nbsp;upravujeme stávající receptury podle konkrétního zadání, technologie a&nbsp;požadované ceny.",
     cards=[("Vývoj směsí na míru", "Nová chuť podle vašeho zadání a&nbsp;technologie."),
@@ -1521,7 +1542,8 @@ def page_vyvoj(lang="cs"):
     body = (f'<section class="obor-sec b2b-split" aria-labelledby="rd-co"><div><p class="b2b-tag">{T["tag"]}</p>'
             f'<h2 class="obor-h" id="rd-co">{T["h2"]}</h2><p class="b2b-p">{T["p"]}</p>'
             + bullets(T["lead"], T["pts"]) + "</div>" + photo("pilir-vyvoj", T["alt"]) + "</section>"
-            f'<section class="obor-sec" aria-labelledby="rd-help"><h2 class="obor-h" id="rd-help">{T["h2b"]}</h2><p class="b2b-p">{T["pb"]}</p>'
+            + gallery("lab", T["gal"], T["gal_h"], "rd-gal")
+            + f'<section class="obor-sec" aria-labelledby="rd-help"><h2 class="obor-h" id="rd-help">{T["h2b"]}</h2><p class="b2b-p">{T["pb"]}</p>'
             + cards(T["cards"]) + f'<blockquote class="b2b-quote">{T["quote"]}</blockquote></section>'
             + steps5_html(lang))
     cta = cta_band("rd-cta", T["cta_title"], T["cta_text"],
@@ -1538,6 +1560,7 @@ JIDLA_CS = dict(
     p="Řada hotových jídel v&nbsp;kelímku značek CHUŤ a&nbsp;HOT&amp;GO je určená pro rychlou a&nbsp;jednoduchou přípravu. Stačí zalít horkou vodou a&nbsp;za několik minut je jídlo připravené k&nbsp;podávání – doma, v&nbsp;práci i&nbsp;na cestách.",
     lead="Každý kelímek:", pts=["je kompletní hotové jídlo", "má jasný a jednoduchý způsob přípravy", "dává pokaždé stejný chuťový výsledek", "nepotřebuje další suroviny ani vybavení"],
     hero_alt="Kelímky HOT&amp;GO na dopravním pásu výrobní linky", h_types="Z naší výroby",
+    types_p="Aktuální druhy, gramáže a balení vám rádi pošleme.", types_btn="Vyžádat přehled druhů",
     gal=["Kelímek HOT&amp;GO Apple &amp; Cinnamon Porridge na pásu před uzavřením",
          "Kelímek HOT&amp;GO na konci tunelu výrobní linky", "Hotový kelímek HOT&amp;GO v kontrolním zařízení linky"],
     h_b2b="Pro obchodní partnery",
@@ -1556,7 +1579,8 @@ def page_jidla(lang="cs"):
             f'<h2 class="obor-h" id="hj-co">{T["h2"]}</h2><p class="b2b-p">{T["p"]}</p>'
             + bullets(T["lead"], T["pts"]) + "</div>" + photo("produkt-hotgo", T["hero_alt"]) + "</section>"
             f'<section class="obor-sec" aria-labelledby="hj-druhy"><h2 class="obor-h" id="hj-druhy">{T["h_types"]}</h2>'
-            f'<ul class="b2b-gal">{gal}</ul></section>'
+            f'<ul class="b2b-gal">{gal}</ul>'
+            f'<p class="b2b-p b2b-gal-note">{T["types_p"]}</p><a class="btn btn-line" href="{form_link(T["obor"], "Vzorky")}">{T["types_btn"]}</a></section>'
             f'<section class="obor-sec" aria-labelledby="hj-b2b"><h2 class="obor-h" id="hj-b2b">{T["h_b2b"]}</h2><p class="b2b-p">{T["pb"]}</p>'
             + cards(T["cards"]) + "</section>")
     cta = cta_band("hj-cta", T["cta_title"], T["cta_text"],
@@ -1612,12 +1636,19 @@ def kvalita_icon(i):
 def page_kvalita(lang="cs"):
     L = ui(lang)
     T = _en().QUALITY_EN if lang == "en" else QUALITY_CS
-    watch = "".join(f"<li>{kvalita_icon(i)}<h3>{t}</h3><p>{x}</p></li>" for i, (t, x) in enumerate(T["watch"]))
+    keep = lambda x: SHOW_PLACEHOLDERS or "<mark" not in x          # nedoplněná tvrzení se nezobrazují
+    pts = [x for x in T["pts"] if keep(x)]
+    cards = [(i, t, x) for i, (t, x) in enumerate(T["watch"]) if keep(x)]
+    watch = "".join(f"<li>{kvalita_icon(i)}<h3>{t}</h3><p>{x}</p></li>" for i, t, x in cards)
+    if len(cards) == 1:                                              # jedna karta v mřížce vypadá osaměle → citát
+        watch_html = f'<blockquote class="b2b-quote">{cards[0][2]}</blockquote>'
+    else:
+        watch_html = f'<ul class="b2b-why">{watch}</ul>'
     body = (f'<section class="obor-sec b2b-split" aria-labelledby="kv-co"><div><p class="b2b-tag">{T["tag"]}</p>'
             f'<h2 class="obor-h" id="kv-co">{T["h2"]}</h2><p class="b2b-p">{T["p"]}</p>'
-            + bullets(T["lead"], T["pts"]) + "</div>" + photo("kvalita-sledovatelnost", T["alt"]) + "</section>"
+            + (bullets(T["lead"], pts) if pts else "") + "</div>" + photo("kvalita-sledovatelnost", T["alt"]) + "</section>"
             f'<section class="obor-sec" aria-labelledby="kv-watch"><h2 class="obor-h" id="kv-watch">{T["h_watch"]}</h2>'
-            f'<ul class="b2b-why">{watch}</ul></section>'
+            f'{watch_html}</section>'
             f'<section class="obor-sec" aria-labelledby="kv-docs"><h2 class="obor-h" id="kv-docs">{T["h_docs"]}</h2>'
             f'<p class="b2b-p">{T["docs_p"]}</p></section>')
     cta = cta_band("kv-cta", T["cta_title"], T["cta_text"],
@@ -1679,7 +1710,7 @@ def legal_texts(lang):
                  '<a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a>, <a href="tel:+420556310205">+420 556 310 205</a>.</p>'),
                 ("Jaké údaje zpracováváme a proč",
                  "<h3>Poptávkový formulář a přímý kontakt</h3>"
-                 "<p>Jméno a příjmení, název firmy, e-mail, telefon, text zprávy, případně výrobek nebo obor, o který máte zájem.</p>"
+                 "<p>Jméno a příjmení, název firmy, e-mail, telefon, text zprávy, případně výrobek, obor, odhadovaný objem a soubor, který k poptávce přiložíte (např. recepturu nebo specifikaci). Přílohu neukládáme na server, jen ji přiložíme k e-mailu, který nám dorazí.</p>"
                  "<ul><li><b>Účel:</b> vyřízení poptávky, příprava nabídky a navazující komunikace.</li>"
                  "<li><b>Právní základ:</b> jednání o smlouvě na vaši žádost (čl. 6 odst. 1 písm. b) GDPR) a oprávněný zájem "
                  "odpovědět na váš dotaz (čl. 6 odst. 1 písm. f) GDPR).</li></ul>"
