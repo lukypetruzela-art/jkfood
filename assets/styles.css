@@ -1099,7 +1099,7 @@ body.has-enq .mcta{display:none}
 @media (prefers-reduced-motion:reduce){.pil-grid>li.reveal.rv-pre{opacity:1;transform:none}}
 
 /* ================= NÁVRH DESIGNU: fotodlaždice oborů, mega menu, klidnější paleta ================= */
-.seg{background:#fff}
+
 .otiles{margin-top:clamp(28px,3.5vw,48px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 .otile{position:relative;isolation:isolate;display:flex;align-items:flex-end;grid-column:span 2;min-height:clamp(260px,25vw,340px);border-radius:36px 36px 36px 0;overflow:hidden;color:#fff;text-decoration:none}
 .otile.big{grid-column:span 4}.otile.half{grid-column:span 3}
