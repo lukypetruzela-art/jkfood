@@ -1184,3 +1184,4 @@ body.has-enq .mcta{display:none}
 
 /* úzké displeje: box s nápovědou v katalogu nepřetéká */
 @media (max-width:640px){.kat-help-in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.kat-help-act,.kat-help-act .btn{width:100%;max-width:100%}.kat-help-act .btn{white-space:normal;justify-content:center;text-align:center}}
