@@ -1054,3 +1054,4 @@ body.has-enq .mcta{display:none}
   .nav a.lang:hover{color:var(--red);border-color:var(--line);background:none}
 }
 @media (min-width:1181px) and (max-width:1439px){.nav a.lang{margin-left:6px}}
+.legal ul+p,.legal p+ul{margin-top:12px}

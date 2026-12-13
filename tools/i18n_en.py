@@ -451,43 +451,117 @@ _CTRL = ("Jaroslav Kostera, J.K.FOOD s.r.o., Větřkovice 243, 747 43 Větřkovi
 LEGAL_EN = {
     "privacy": dict(
         title="Privacy policy | J.K.FOOD",
-        desc="How J.K.FOOD processes personal data from the enquiry form, e-mail and CVs, and what your rights are.",
+        desc="Information on how J.K.FOOD processes personal data: controller, purposes, legal bases, retention, recipients and your rights under the GDPR.",
         h1="Privacy policy",
-        intro="How we process your personal data on kostera.cz and what rights you have.",
+        intro="How we process personal data on kostera.cz and in our business communication, and what rights you have.",
         body=[
-            ("Data controller", f"<p>{_CTRL}.</p><p>Contact for personal data matters: "
-             '<a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a>, <a href="tel:+420556310205">+420 556 310 205</a>.</p>'),
-            ("What data we process and why",
-             "<h3>Enquiry form and direct contact</h3>"
-             "<p>Name, company, e-mail, phone, your message and, where relevant, the product, sector, estimated volume and any file you attach (e.g. a recipe or specification). We do not store the attachment on the server; it is only attached to the e-mail that reaches us.</p>"
-             "<ul><li><b>Purpose:</b> handling your enquiry, preparing an offer and follow-up communication.</li>"
-             "<li><b>Legal basis:</b> steps prior to entering into a contract at your request (Art. 6(1)(b) GDPR) and our legitimate "
-             "interest in answering your question (Art. 6(1)(f) GDPR).</li></ul>"
-             "<h3>CVs and job applications</h3>"
-             "<p>Data you send us in your CV or e-mail.</p>"
-             "<ul><li><b>Purpose:</b> recruitment for a vacancy.</li>"
-             "<li><b>Legal basis:</b> steps prior to entering into an employment contract (Art. 6(1)(b) GDPR); longer retention only with your consent.</li></ul>"
-             "<h3>Technical data</h3>"
-             "<p>When you visit the website, the server records technical data (IP address, time, page viewed, browser type). "
-             "To protect the form against abuse we keep a hash of your IP address for 10 minutes.</p>"
-             "<ul><li><b>Purpose:</b> operation and security of the website.</li><li><b>Legal basis:</b> legitimate interest (Art. 6(1)(f) GDPR).</li></ul>"),
-            ("How long we keep data",
-             f"<ul><li>Enquiries and communication: {_FILL.format('e.g. 3 years from the last contact')}; if we conclude a contract, for the period required by law.</li>"
-             f"<li>CVs: until the end of the recruitment process, with your consent {_FILL.format('e.g. 1 year')}.</li>"
-             f"<li>Server logs: {_FILL.format('according to hosting settings, usually 30–90 days')}.</li></ul>"),
-            ("Who we share data with",
-             f"<p>We do not sell your data or pass it on for marketing. It is processed only by our employees and by suppliers who run "
-             f"our website and e-mail ({_FILL.format('name of the hosting and e-mail provider')}).</p>"
-             "<p>The video on the home page is loaded from YouTube (Google Ireland Limited) – see "
-             '<a href="cookies.html">Cookies</a>. Google may transfer data to the USA under the EU-US Data Privacy Framework.</p>'),
-            ("Your rights",
-             "<p>You have the right of access to your data, to rectification or erasure, to restriction of processing, to data portability, "
-             "to object to processing based on legitimate interest and to withdraw consent where given. "
-             'Just write to <a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a>.</p>'
-             "<p>If you believe we process your data unlawfully, you may lodge a complaint with the Czech Office for Personal Data Protection "
-             '(<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>).</p>'),
+            ("Information on the processing of personal data",
+             "<p>Jaroslav Kostera, J.K.FOOD s.r.o. respects the privacy of its customers, business partners, prospective partners, website visitors "
+             "and other persons whose personal data it processes.</p>"
+             "<p>We process personal data in accordance with Regulation (EU) 2016/679 of the European Parliament and of the Council, the General Data "
+             "Protection Regulation (“GDPR”), Czech Act No. 110/2019 Coll. on personal data processing, and other applicable legislation.</p>"),
+            ("1. Data controller",
+             "<p>The data controller is:</p>"
+             "<p><b>Jaroslav Kostera, J.K.FOOD s.r.o.</b><br>Company ID (IČO): 27780384<br>registered office: Větřkovice 243, 747 43 Větřkovice, Czech Republic<br>"
+             'e-mail: <a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a><br>phone: <a href="tel:+420556310205">+420 556 310 205</a></p>'
+             "<p>In matters of personal data protection and when exercising your rights, you can contact us mainly through the e-mail address above.</p>"
+             "<p>We state the contact details of a data protection officer only if an officer has actually been appointed under Art. 37 GDPR. "
+             "The company currently has no appointed data protection officer.</p>"),
+            ("2. What personal data we process",
+             "<p>Depending on the way of communication and your relationship with the company, we may process in particular:</p>"
+             "<ul><li>identification data, for example first name, surname, company name or job position;</li>"
+             "<li>contact data, mainly e-mail address, phone number and address;</li>"
+             "<li>data given in an enquiry, order, contract or other mutual communication;</li>"
+             "<li>data needed to conduct the business and contractual relationship;</li>"
+             "<li>data necessary to fulfil accounting, tax and other legal obligations;</li>"
+             "<li>technical data generated when using the website, where processed through the website;</li>"
+             "<li>data provided by a job applicant in a selection procedure.</li></ul>"
+             "<p>We ask users not to send special categories of personal data through ordinary contact forms unless it is necessary.</p>"),
+            ("3. Purposes and legal bases of processing",
+             "<h3>Enquiries, questions and communication</h3>"
+             "<p>We process personal data to receive and handle a question or enquiry, prepare an offer and for related communication.</p>"
+             "<p>The legal basis is mainly the taking of steps at the request of the data subject prior to entering into a contract under Art. 6(1)(b) GDPR, "
+             "or the controller’s legitimate interest under Art. 6(1)(f) GDPR consisting in proper communication with customers and business partners.</p>"
+             "<h3>Orders and contractual relationships</h3>"
+             "<p>We process data of customers and business partners to conclude and perform contracts, keep records of orders, deliver goods or services "
+             "and for related communication.</p><p>The legal basis is mainly Art. 6(1)(b) GDPR.</p>"
+             "<h3>Accounting, tax and other legal obligations</h3>"
+             "<p>We are obliged to keep and process some data under accounting, tax and other legislation.</p>"
+             "<p>The legal basis is Art. 6(1)(c) GDPR – compliance with a legal obligation of the controller.</p>"
+             "<h3>Protection of legal claims</h3>"
+             "<p>We may also keep data to the necessary extent to protect our rights, handle complaints and disputes, or to establish, exercise and defend legal claims.</p>"
+             "<p>The legal basis is the controller’s legitimate interest under Art. 6(1)(f) GDPR.</p>"
+             "<h3>Recruitment</h3>"
+             "<p>If you send us a CV or other data in connection with a specific job offer, we will use it to assess your application "
+             "and to conduct the relevant selection procedure.</p>"
+             "<p>If we were to keep the data for possible future job offers as well, we will require an appropriate legal basis for such further retention, "
+             "usually a separate consent.</p>"
+             "<h3>Marketing communication</h3>"
+             "<p>We send electronic commercial communications only under the conditions laid down by the applicable legislation.</p>"
+             "<p>Where processing is based on consent, you can withdraw it at any time. Withdrawal of consent does not affect the lawfulness of processing "
+             "carried out before its withdrawal.</p>"),
+            ("4. Contact forms",
+             "<p>If you send a contact form through the website, we will process the data you enter, mainly your name, e-mail, phone number and the content of your message.</p>"
+             "<p>We will use the data only to the extent necessary to handle your question, enquiry or other requested communication, or for further negotiation "
+             "of a contractual relationship.</p>"
+             "<p>We will not automatically use data from the contact form to send marketing communications just because you contacted us through the form.</p>"
+             "<p>You can attach a file to your enquiry (e.g. a recipe or specification). We do not store the attachment on the server; it is only attached to the e-mail "
+             "that reaches us. To protect the form against abuse we keep a hash of your IP address for 10&nbsp;minutes.</p>"),
+            ("5. Retention of personal data",
+             "<p>We keep personal data only for as long as is necessary for the purpose for which it was obtained.</p>"
+             "<p>Data from ordinary questions and enquiries that do not lead to a contractual relationship is kept for the time needed to handle them and "
+             "a reasonable period afterwards, mainly to document the course of the communication.</p>"
+             "<p>Data related to contracts is kept for the duration of the contractual relationship and afterwards for the time needed to protect legal claims.</p>"
+             "<p>Accounting, tax and similar documents are kept for the period set by the applicable legislation.</p>"
+             "<p>Data from a selection procedure is kept for the time needed to carry it out; for possible future selection procedures we keep it only "
+             "if we have an appropriate legal basis for such further processing.</p>"
+             "<p>Data processed on the basis of consent is processed until the consent is withdrawn at the latest, unless there is another legal reason for keeping it.</p>"),
+            ("6. Recipients of personal data",
+             "<p>To the necessary extent, personal data may be made available in particular to:</p>"
+             "<ul><li>providers of hosting and IT services, administrators of internet systems, providers of e-mail and communication services, "
+             "accountants and tax advisers, legal advisers and other suppliers who carry out activities connected with the operation of the company for us.</li></ul>"
+             "<p>Personal data may also be provided to public authorities where a legal regulation imposes such an obligation on us or where it is necessary "
+             "to protect our rights.</p>"
+             "<p>Suppliers who process personal data on our behalf are obliged to ensure its adequate protection.</p>"),
+            ("7. Transfers outside the European Economic Area",
+             "<p>Where, in connection with the operation of the website, analytics, communication or other technology services, personal data is transferred "
+             "outside the European Economic Area, this takes place only if the conditions of Chapter V GDPR are met.</p>"
+             "<p>The home page of the website contains a video from YouTube (Google Ireland Limited). Google may transfer data to the USA under the EU-US Data Privacy Framework. "
+             'Details are on the <a href="cookies.html">Cookies</a> page.</p>'),
+            ("8. Cookies and similar technologies",
+             "<p>The website uses only technical cookies necessary for its proper and secure operation. We do not use analytics, marketing or other cookies "
+             "that are not necessary for the website to function.</p>"
+             "<p>The YouTube video on the home page may store its own cookies and similar data. Ways to limit this, and detailed information about the cookies used, "
+             'their purpose and duration, are on the <a href="cookies.html">Cookies</a> page.</p>'),
+            ("9. Obligation to provide personal data",
+             "<p>Providing data through an ordinary contact form is voluntary. Without the data needed to contact you or to handle your request, "
+             "however, we may not be able to answer your question or enquiry.</p>"
+             "<p>In the case of a contractual relationship, providing some data may be necessary to conclude or perform the contract.</p>"
+             "<p>In other cases, the obligation to process certain data may arise directly from legislation.</p>"),
+            ("10. Automated decision-making",
+             "<p>The controller does not make decisions based solely on automated processing of personal data, including profiling, that would produce legal effects "
+             "concerning the data subject or similarly significantly affect them, unless stated otherwise for a specific service.</p>"),
+            ("11. Your rights",
+             "<p>Under the conditions laid down by the GDPR you have in particular the right to:</p>"
+             "<ul><li>request access to your personal data;</li><li>request rectification of inaccurate or incomplete data;</li>"
+             "<li>request erasure of personal data where the legal conditions are met;</li><li>request restriction of processing;</li>"
+             "<li>object to processing based on legitimate interest;</li>"
+             "<li>receive your personal data and request its portability in the cases laid down by the GDPR;</li>"
+             "<li>withdraw consent at any time where processing is based on consent;</li><li>lodge a complaint with a supervisory authority.</li></ul>"
+             '<p>You can send requests concerning your rights to <a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a>.</p>'
+             "<p>We respond to requests without undue delay and within the periods laid down by the GDPR.</p>"),
+            ("12. Right to lodge a complaint",
+             "<p>If you believe that your personal data is being processed in breach of the law, you have the right to lodge a complaint with:</p>"
+             '<p><b>The Office for Personal Data Protection (Úřad pro ochranu osobních údajů)</b><br>Pplk. Sochora 27<br>170 00 Prague 7, Czech Republic<br>'
+             '<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a></p>'
+             "<p>This does not affect your right to apply to a court.</p>"),
+            ("13. Security of personal data",
+             "<p>We adopt appropriate technical and organisational measures corresponding to the nature and scope of the data processed, aimed at protecting personal data "
+             "against unauthorised access, loss, misuse, alteration or unauthorised disclosure.</p>"),
+            ("14. Changes to this information",
+             "<p>We may update this information in particular when the way personal data is processed, the services used or the legislation change.</p>"),
         ],
-        note=f"Effective from {_FILL.format('date')}. This text is a template prepared for the website – the company will verify it before launch."),
+        note=f"Effective from {_FILL.format('date')}."),
     "cookies": dict(
         title="Cookies | J.K.FOOD",
         desc="Which cookies and browser storage kostera.cz uses. No advertising or analytics cookies.",

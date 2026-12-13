@@ -1115,7 +1115,7 @@ def build_en():
     # --- kontrola: nepřeložené dvojice a zbytky češtiny
     if missing:
         raise SystemExit("Nepřeložené texty (upravte tools/i18n_en.py):\n  " + "\n  ".join(missing))
-    allowed = {"CHUŤ", "halušky", "Větřkovice", "Galčanová", "Kostera", "Větřkovic", "Česká verze", "CZ – česká verze", "Má chuť", "pepř, guláš"}
+    allowed = {"CHUŤ", "halušky", "Větřkovice", "Galčanová", "Kostera", "Větřkovic", "Česká verze", "CZ – česká verze", "Má chuť", "pepř, guláš", "IČO", "Úřad pro ochranu osobních údajů"}
     leftovers = []
     for f in ["index.html", "products.html", "team.html"] + list(T.B2B_FILES.values()):
         h = (ROOT / "en" / f).read_text(encoding="utf-8")
@@ -1702,43 +1702,119 @@ def legal_texts(lang):
     return {
         "privacy": dict(
             title="Ochrana osobních údajů | J.K.FOOD",
-            desc="Jak J.K.FOOD zpracovává osobní údaje z poptávkového formuláře, e-mailu a životopisů a jaká máte práva.",
+            desc="Informace o zpracování osobních údajů J.K.FOOD: správce, účely, právní důvody, doba uchování, příjemci a vaše práva podle GDPR.",
             h1="Ochrana osobních údajů",
-            intro="Jak na webu kostera.cz zpracováváme vaše osobní údaje a jaká máte práva.",
+            intro="Jak na webu kostera.cz a v obchodní komunikaci zpracováváme osobní údaje a jaká máte práva.",
             body=[
-                ("Správce osobních údajů", f"<p>{ctrl}.</p><p>Kontakt ve věcech osobních údajů: "
-                 '<a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a>, <a href="tel:+420556310205">+420 556 310 205</a>.</p>'),
-                ("Jaké údaje zpracováváme a proč",
-                 "<h3>Poptávkový formulář a přímý kontakt</h3>"
-                 "<p>Jméno a příjmení, název firmy, e-mail, telefon, text zprávy, případně výrobek, obor, odhadovaný objem a soubor, který k poptávce přiložíte (např. recepturu nebo specifikaci). Přílohu neukládáme na server, jen ji přiložíme k e-mailu, který nám dorazí.</p>"
-                 "<ul><li><b>Účel:</b> vyřízení poptávky, příprava nabídky a navazující komunikace.</li>"
-                 "<li><b>Právní základ:</b> jednání o smlouvě na vaši žádost (čl. 6 odst. 1 písm. b) GDPR) a oprávněný zájem "
-                 "odpovědět na váš dotaz (čl. 6 odst. 1 písm. f) GDPR).</li></ul>"
-                 "<h3>Životopisy a zájem o práci</h3>"
-                 "<p>Údaje, které nám pošlete v životopisu nebo e-mailu.</p>"
-                 "<ul><li><b>Účel:</b> výběrové řízení na volnou pozici.</li>"
-                 "<li><b>Právní základ:</b> jednání o pracovní smlouvě (čl. 6 odst. 1 písm. b) GDPR); delší uchování jen s vaším souhlasem.</li></ul>"
-                 "<h3>Technické údaje</h3>"
-                 "<p>Při návštěvě webu server zaznamenává technické údaje (IP adresa, čas, zobrazená stránka, typ prohlížeče). "
-                 "Pro ochranu formuláře proti zneužití dočasně (10&nbsp;minut) uchováváme otisk IP adresy.</p>"
-                 "<ul><li><b>Účel:</b> provoz a bezpečnost webu.</li><li><b>Právní základ:</b> oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR).</li></ul>"),
-                ("Jak dlouho údaje uchováváme",
-                 f"<ul><li>Poptávky a komunikace: {f('např. 3 roky od poslední komunikace')}; pokud uzavřeme smlouvu, po dobu stanovenou zákonem (účetní a daňové předpisy).</li>"
-                 f"<li>Životopisy: do konce výběrového řízení, se souhlasem {f('např. 1 rok')}.</li>"
-                 f"<li>Záznamy serveru: {f('podle nastavení hostingu, obvykle 30–90 dní')}.</li></ul>"),
-                ("Komu údaje předáváme",
-                 f"<p>Údaje neprodáváme ani je nepředáváme k marketingu. Zpracovávají je jen naši zaměstnanci a dodavatelé, kteří pro nás zajišťují "
-                 f"provoz webu a e-mailu ({f('název poskytovatele hostingu a e-mailu')}).</p>"
-                 "<p>Video na úvodní stránce se načítá ze služby YouTube (Google Ireland Limited) – podrobnosti "
-                 'najdete na stránce <a href="cookies.html">Cookies</a>. Google může údaje předávat do USA v rámci EU-US Data Privacy Framework.</p>'),
-                ("Vaše práva",
-                 "<p>Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování, přenositelnost, "
-                 "vznést námitku proti zpracování na základě oprávněného zájmu a odvolat souhlas, pokud byl udělen. "
-                 'Stačí napsat na <a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a>.</p>'
-                 '<p>Pokud se domníváte, že údaje zpracováváme v rozporu s předpisy, můžete podat stížnost u Úřadu pro ochranu osobních údajů '
-                 '(<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>).</p>'),
+                ("Informace o zpracování osobních údajů",
+                 "<p>Společnost Jaroslav Kostera, J.K.FOOD s.r.o. respektuje soukromí svých zákazníků, obchodních partnerů, zájemců o spolupráci, "
+                 "návštěvníků internetových stránek a dalších osob, jejichž osobní údaje zpracovává.</p>"
+                 "<p>Osobní údaje zpracováváme v souladu s nařízením Evropského parlamentu a Rady (EU) 2016/679, obecným nařízením o ochraně osobních údajů "
+                 "(„GDPR“), zákonem č. 110/2019 Sb., o zpracování osobních údajů, a dalšími použitelnými právními předpisy.</p>"),
+                ("1. Správce osobních údajů",
+                 "<p>Správcem osobních údajů je:</p>"
+                 "<p><b>Jaroslav Kostera, J.K.FOOD s.r.o.</b><br>IČO: 27780384<br>sídlo: Větřkovice 243, 747 43 Větřkovice<br>"
+                 'e-mail: <a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a><br>telefon: <a href="tel:+420556310205">+420 556 310 205</a></p>'
+                 "<p>Ve věcech ochrany osobních údajů a při uplatňování svých práv nás můžete kontaktovat zejména prostřednictvím výše uvedeného e-mailu.</p>"
+                 "<p>Kontaktní údaje pověřence pro ochranu osobních údajů uvádíme pouze v případě, že byl pověřenec skutečně jmenován podle čl. 37 GDPR. "
+                 "Společnost aktuálně nemá jmenovaného pověřence pro ochranu osobních údajů.</p>"),
+                ("2. Jaké osobní údaje zpracováváme",
+                 "<p>V závislosti na způsobu komunikace a vztahu se společností můžeme zpracovávat zejména:</p>"
+                 "<ul><li>identifikační údaje, například jméno, příjmení, obchodní firmu nebo pracovní pozici;</li>"
+                 "<li>kontaktní údaje, zejména e-mailovou adresu, telefonní číslo a adresu;</li>"
+                 "<li>údaje uvedené v poptávce, objednávce, smlouvě nebo jiné vzájemné komunikaci;</li>"
+                 "<li>údaje potřebné pro vedení obchodního a smluvního vztahu;</li>"
+                 "<li>údaje nutné pro plnění účetních, daňových a dalších zákonných povinností;</li>"
+                 "<li>technické údaje vznikající při používání internetových stránek, pokud jsou prostřednictvím webu zpracovávány;</li>"
+                 "<li>údaje poskytnuté uchazečem o zaměstnání v rámci výběrového řízení.</li></ul>"
+                 "<p>Žádáme uživatele, aby prostřednictvím běžných kontaktních formulářů neposílali zvláštní kategorie osobních údajů, pokud to není nezbytné.</p>"),
+                ("3. Účely a právní důvody zpracování",
+                 "<h3>Poptávky, dotazy a komunikace</h3>"
+                 "<p>Osobní údaje zpracováváme za účelem přijetí a vyřízení dotazu nebo poptávky, přípravy nabídky a související komunikace.</p>"
+                 "<p>Právním základem je zejména provedení opatření před uzavřením smlouvy na žádost subjektu údajů podle čl. 6 odst. 1 písm. b) GDPR, "
+                 "případně oprávněný zájem správce podle čl. 6 odst. 1 písm. f) GDPR spočívající v řádné komunikaci se zákazníky a obchodními partnery.</p>"
+                 "<h3>Objednávky a smluvní vztahy</h3>"
+                 "<p>Údaje zákazníků a obchodních partnerů zpracováváme za účelem uzavření a plnění smlouvy, evidence objednávek, dodání zboží nebo služeb "
+                 "a související komunikace.</p><p>Právním základem je zejména čl. 6 odst. 1 písm. b) GDPR.</p>"
+                 "<h3>Účetní, daňové a jiné zákonné povinnosti</h3>"
+                 "<p>Některé údaje jsme povinni uchovávat a zpracovávat na základě účetních, daňových a dalších právních předpisů.</p>"
+                 "<p>Právním základem je čl. 6 odst. 1 písm. c) GDPR – plnění právní povinnosti správce.</p>"
+                 "<h3>Ochrana právních nároků</h3>"
+                 "<p>Údaje můžeme v nezbytném rozsahu uchovávat také za účelem ochrany našich práv, řešení reklamací, sporů nebo uplatňování "
+                 "a obhajoby právních nároků.</p><p>Právním základem je oprávněný zájem správce podle čl. 6 odst. 1 písm. f) GDPR.</p>"
+                 "<h3>Výběrová řízení</h3>"
+                 "<p>Pokud nám zašlete životopis nebo jiné údaje v souvislosti s konkrétní nabídkou zaměstnání, použijeme je za účelem posouzení Vaší žádosti "
+                 "a vedení příslušného výběrového řízení.</p>"
+                 "<p>Pokud bychom měli údaje uchovávat také pro případné budoucí pracovní nabídky, budeme pro takové další uchování vyžadovat odpovídající "
+                 "právní titul, zpravidla samostatný souhlas.</p>"
+                 "<h3>Marketingová komunikace</h3>"
+                 "<p>Elektronická obchodní sdělení zasíláme pouze za podmínek stanovených příslušnými právními předpisy.</p>"
+                 "<p>Je-li zpracování založeno na souhlasu, lze tento souhlas kdykoliv odvolat. Odvoláním souhlasu není dotčena zákonnost zpracování "
+                 "provedeného před jeho odvoláním.</p>"),
+                ("4. Kontaktní formuláře",
+                 "<p>Pokud prostřednictvím webu odešlete kontaktní formulář, zpracujeme údaje, které do něj uvedete, zejména jméno, e-mail, telefonní číslo "
+                 "a obsah zprávy.</p>"
+                 "<p>Údaje použijeme pouze v rozsahu nezbytném pro vyřízení Vašeho dotazu, poptávky nebo jiné požadované komunikace, případně pro další "
+                 "jednání o smluvním vztahu.</p>"
+                 "<p>Údaje uvedené v kontaktním formuláři nepoužijeme automaticky k zasílání marketingových sdělení jen proto, že jste nás prostřednictvím "
+                 "formuláře kontaktovali.</p>"
+                 "<p>K poptávce můžete přiložit soubor (např. recepturu nebo specifikaci). Přílohu neukládáme na server, jen ji připojíme k e-mailu, který nám dorazí. "
+                 "Pro ochranu formuláře proti zneužití dočasně (10&nbsp;minut) uchováváme otisk IP adresy.</p>"),
+                ("5. Doba uchování osobních údajů",
+                 "<p>Osobní údaje uchováváme pouze po dobu, která je nezbytná pro účel, pro který byly získány.</p>"
+                 "<p>Údaje z běžných dotazů a poptávek, které nevedou ke smluvnímu vztahu, uchováváme po dobu nezbytnou k jejich vyřízení a přiměřenou dobu poté, "
+                 "zejména pro doložení průběhu komunikace.</p>"
+                 "<p>Údaje související se smlouvami uchováváme po dobu trvání smluvního vztahu a následně po dobu potřebnou k ochraně právních nároků.</p>"
+                 "<p>Účetní, daňové a obdobné dokumenty uchováváme po dobu stanovenou příslušnými právními předpisy.</p>"
+                 "<p>Údaje z výběrového řízení uchováváme po dobu potřebnou pro jeho provedení; pro případná budoucí výběrová řízení je uchováváme pouze tehdy, "
+                 "máme-li pro takové další zpracování odpovídající právní titul.</p>"
+                 "<p>Údaje zpracovávané na základě souhlasu zpracováváme nejdéle do jeho odvolání, pokud neexistuje jiný právní důvod pro jejich další uchování.</p>"),
+                ("6. Příjemci osobních údajů",
+                 "<p>Osobní údaje mohou být v nezbytném rozsahu zpřístupněny zejména:</p>"
+                 "<ul><li>poskytovatelům hostingových a IT služeb, správcům internetových systémů, poskytovatelům e-mailových a komunikačních služeb, "
+                 "účetním a daňovým poradcům, právním poradcům a dalším dodavatelům, kteří pro nás zajišťují činnosti spojené s provozem společnosti.</li></ul>"
+                 "<p>Osobní údaje mohou být rovněž poskytnuty orgánům veřejné moci, pokud nám takovou povinnost ukládá právní předpis nebo je jejich poskytnutí "
+                 "nezbytné k ochraně našich práv.</p>"
+                 "<p>Dodavatelé, kteří zpracovávají osobní údaje naším jménem, jsou povinni zajistit jejich odpovídající ochranu.</p>"),
+                ("7. Předávání údajů mimo Evropský hospodářský prostor",
+                 "<p>Pokud v souvislosti s provozem webu, analytikou, komunikačními nebo jinými technologickými službami dochází k předávání osobních údajů mimo "
+                 "Evropský hospodářský prostor, uskutečňuje se tak pouze při splnění podmínek kapitoly V GDPR.</p>"
+                 "<p>Na úvodní stránce webu je video ze služby YouTube (Google Ireland Limited). Google může údaje předávat do USA v rámci EU-US Data Privacy Framework. "
+                 'Podrobnosti jsou na stránce <a href="cookies.html">Cookies</a>.</p>'),
+                ("8. Cookies a obdobné technologie",
+                 "<p>Internetové stránky používají pouze technické cookies nezbytné pro jejich řádný a bezpečný provoz. Analytické, marketingové a jiné cookies, "
+                 "které nejsou nezbytné pro fungování webu, nepoužíváme.</p>"
+                 "<p>Video ze služby YouTube na úvodní stránce může ukládat vlastní cookies a obdobná data. Možnosti, jak je omezit, a podrobné informace o používaných "
+                 'cookies, jejich účelu a době platnosti najdete na stránce <a href="cookies.html">Cookies</a>.</p>'),
+                ("9. Povinnost poskytnout osobní údaje",
+                 "<p>Poskytnutí údajů prostřednictvím běžného kontaktního formuláře je dobrovolné. Bez údajů potřebných ke kontaktování nebo vyřízení požadavku však "
+                 "nemusíme být schopni na dotaz či poptávku odpovědět.</p>"
+                 "<p>V případě smluvního vztahu může být poskytnutí některých údajů nezbytné k uzavření nebo plnění smlouvy.</p>"
+                 "<p>V dalších případech může povinnost zpracovávat určité údaje vyplývat přímo z právních předpisů.</p>"),
+                ("10. Automatizované rozhodování",
+                 "<p>Správce neprovádí rozhodování založené výlučně na automatizovaném zpracování osobních údajů, včetně profilování, které by vůči subjektu údajů "
+                 "vyvolávalo právní účinky nebo jej obdobně významně ovlivňovalo, pokud není u konkrétní služby výslovně uvedeno jinak.</p>"),
+                ("11. Vaše práva",
+                 "<p>Za podmínek stanovených GDPR máte zejména právo:</p>"
+                 "<ul><li>požadovat přístup ke svým osobním údajům;</li><li>požadovat opravu nepřesných nebo neúplných údajů;</li>"
+                 "<li>požadovat výmaz osobních údajů, jsou-li splněny zákonné podmínky;</li><li>požadovat omezení zpracování;</li>"
+                 "<li>vznést námitku proti zpracování založenému na oprávněném zájmu;</li>"
+                 "<li>získat své osobní údaje a požadovat jejich přenositelnost v případech stanovených GDPR;</li>"
+                 "<li>kdykoliv odvolat souhlas, pokud je zpracování na souhlasu založeno;</li><li>podat stížnost u dozorového úřadu.</li></ul>"
+                 '<p>Žádosti týkající se Vašich práv můžete zasílat na <a href="mailto:kostera@kostera.cz">kostera@kostera.cz</a>.</p>'
+                 "<p>Na žádosti reagujeme bez zbytečného odkladu a ve lhůtách stanovených GDPR.</p>"),
+                ("12. Právo podat stížnost",
+                 "<p>Pokud se domníváte, že při zpracování Vašich osobních údajů dochází k porušování právních předpisů, máte právo podat stížnost u:</p>"
+                 '<p><b>Úřadu pro ochranu osobních údajů</b><br>Pplk. Sochora 27<br>170 00 Praha 7<br>'
+                 '<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a></p>'
+                 "<p>Tím není dotčeno Vaše právo obrátit se na soud.</p>"),
+                ("13. Zabezpečení osobních údajů",
+                 "<p>Přijímáme přiměřená technická a organizační opatření odpovídající povaze a rozsahu zpracovávaných údajů s cílem chránit osobní údaje před "
+                 "neoprávněným přístupem, ztrátou, zneužitím, změnou nebo neoprávněným zveřejněním.</p>"),
+                ("14. Změny těchto informací",
+                 "<p>Tyto informace můžeme aktualizovat zejména při změně způsobu zpracování osobních údajů, používaných služeb nebo právních předpisů.</p>"),
             ],
-            note=f"Účinné od {f('datum')}. Tento text je vzor připravený pro web – před spuštěním ho firma ověří, případně s právníkem."),
+            note=f"Účinné od {f('datum')}."),
         "cookies": dict(
             title="Cookies | J.K.FOOD",
             desc="Jaké cookies a úložiště v prohlížeči web kostera.cz používá. Bez reklamních a analytických cookies.",
