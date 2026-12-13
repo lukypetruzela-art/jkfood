@@ -32,7 +32,8 @@
   }), { threshold: .12, rootMargin: '0px 0px -7% 0px' });
 
   const seen = new Set();
-  const belowFold = el => el.getBoundingClientRect().top > vh() * .92;
+  // pod okrajem obrazovky; položky vodorovně posuvných pásů (mimo obrazovku vpravo) se neschovávají
+  const belowFold = el => { const r = el.getBoundingClientRect(); return r.top > vh() * .92 && r.left < innerWidth; };
   REVEAL.forEach(sel => {
     const groups = new Map();
     document.querySelectorAll(sel).forEach(el => {

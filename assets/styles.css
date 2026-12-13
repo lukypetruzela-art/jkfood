@@ -1181,3 +1181,6 @@ body.has-enq .mcta{display:none}
 .sx .timeline li.on::before{background:var(--red);transform:scale(1.25)}
 .sx .timeline li .y,.sx .timeline li p{transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .sx .timeline li:not(.on) .y,.sx .timeline li:not(.on) p{opacity:.35;transform:translate3d(0,8px,0)}
+
+/* úzké displeje: box s nápovědou v katalogu nepřetéká */
+@media (max-width:640px){.kat-help-in{grid-template-columns:minmax(0,1fr)}}
