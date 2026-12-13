@@ -11,7 +11,7 @@ přepište je souborem stejného jména a spusťte `python3 tools/fotky.py` a `p
 | 0055 | karta Vývoj na míru, Výzkum a vývoj, Mlékárny, Kariéra |
 | 0031 | karta Vlastní produkty, Hotová jídla (kelímky HOT&GO) |
 | 0033, 0034, 0023, 0032 | Hotová jídla – Z naší výroby |
-| 0060 | budova firmy v Kontaktu |
+| 0060 | budova firmy v Kontaktu. **Retušováno:** odstraněny dopravní značky a transparent na plotě (`tools/retus_budova.py`; `0060-puvodni.jpg` je neretušovaný originál, `0060-ai-bez-znacek.jpg` zdroj záplat) |
 | 0009 | Kvalita a bezpečnost |
 | 0015 | Private label a OEM |
 | 0025 | Gastro a jídelny |
