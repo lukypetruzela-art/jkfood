@@ -16,7 +16,7 @@
   /* ---------- 2) objevování prvků ---------- */
   const REVEAL = [
     '.seg .intro', '.seg-grid', '.coop > h3', '.coop-list > li', '.dark .intro', '.steps-cta',
-    '.vwhy .b2b-why > li', '.vsort-side > :not(.vsort-ph)', '.vsort-list > li',
+    '.vwhy .b2b-why > li',
     '.story-grid .quote', '.story-grid .quote-by', '.story-grid .team-link', '.story-video',
     '.kontakt-ph', '.contact-grid > *', '.shop .wrap > *',
     '.page-body h2:not(.sr)', '.page-body .intro', '.page-body .b2b-why > li', '.page-body .b2b-ph-grid > *',
@@ -87,7 +87,7 @@
   const tlLis = tl ? [...tl.children] : [];
 
   /* ---------- 4) paralaxa fotek ---------- */
-  const PX = [['.phero-bg img', .1], ['.vsort-ph img', .12], ['.kontakt-ph img', .1], ['.dark-bg img', .1],
+  const PX = [['.phero-bg img', .1], ['.kontakt-ph img', .1], ['.dark-bg img', .1],
               ['.page-body .b2b-ph-grid img', .06], ['.page-body .gallery img', .06]];
   const pxEls = [];
   PX.forEach(([sel, k]) => document.querySelectorAll(sel).forEach(el => {
