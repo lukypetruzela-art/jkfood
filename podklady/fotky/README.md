@@ -16,5 +16,6 @@ přepište je souborem stejného jména a spusťte `python3 tools/fotky.py` a `p
 | 0015 | Private label a OEM |
 | 0025 | Gastro a jídelny |
 | 0019, 0036 | Kariéra |
+| 0045 | majitel: karta v Našem týmu a fotka u citátu na úvodu |
 
 Na fotkách jsou rozpoznatelní zaměstnanci: před zveřejněním je potřeba jejich souhlas.

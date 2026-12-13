@@ -806,7 +806,11 @@ def build_team(v):
     def card(p):
         name, role = p.get("jmeno", ""), p.get("pozice", "")
         ph = placeholder(name)
-        if p.get("foto"):
+        base = Path(p["foto"]).stem if p.get("foto") else ""
+        if base and (ROOT / "img" / f"tym-{base}.jpg").exists():       # fotka zpracovaná skriptem tools/fotky.py
+            img = (f'<picture><source srcset="img/tym-{base}-480.webp 480w, img/tym-{base}-720.webp 720w" sizes="(max-width:560px) 46vw, 280px" type="image/webp">'
+                   f'<img src="img/tym-{base}.jpg" alt="{esc(name)}" width="720" height="900" loading="lazy" decoding="async"></picture>')
+        elif p.get("foto"):
             img = f'<img src="img/tym/{esc(p["foto"])}" alt="{esc(name)}" width="800" height="1000" loading="lazy" decoding="async">'
         else:
             words = [w for w in name.split() if not w.endswith(".")]   # bez titulů (Bc., Ing. …)

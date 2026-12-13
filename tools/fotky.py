@@ -15,7 +15,7 @@ from PIL import Image, ImageChops, ImageCms, ImageFilter, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "podklady" / "fotky", ROOT / "img"
 
-# název na webu: (zdroj, poměr stran šířka/výška, střed zájmu fx, fy, šířky)
+# název na webu: (zdroj, poměr stran šířka/výška, střed zájmu fx, fy, šířky[, přiblížení: podíl největšího výřezu])
 PHOTOS = {
     "pilir-prumysl": ("0001", 5 / 4, .55, .5, (600, 800, 1000)),
     "pilir-vyvoj": ("0055", 5 / 4, .5, .5, (600, 800, 1000)),
@@ -30,12 +30,15 @@ PHOTOS = {
     "kariera-1": ("0019", 4 / 3, .5, .5, (480, 720)),
     "kariera-2": ("0036", 4 / 3, .5, .5, (480, 720)),
     "kariera-3": ("0055", 4 / 3, .5, .5, (480, 720)),
+    "tym-jaroslav-kostera": ("0045", 4 / 5, .55, .5, (480, 720)),
+    "tym-jaroslav-kostera-tvar": ("0045", 1, .49, .335, (160,), .44),
 }
 
 
-def crop(im, ratio, fx, fy):
+def crop(im, ratio, fx, fy, zoom=1.0):
     w, h = im.size
     cw, ch = (w, round(w / ratio)) if w / h <= ratio else (round(h * ratio), h)
+    cw, ch = round(cw * zoom), round(ch * zoom)
     x = min(max(round(fx * w - cw / 2), 0), w - cw)
     y = min(max(round(fy * h - ch / 2), 0), h - ch)
     return im.crop((x, y, x + cw, y + ch))
@@ -126,8 +129,8 @@ def originaly(folder):
 
 
 def main():
-    for name, (s, ratio, fx, fy, widths) in PHOTOS.items():
-        save(crop(Image.open(SRC / f"{s}.jpg").convert("RGB"), ratio, fx, fy), name, widths)
+    for name, (s, ratio, fx, fy, widths, *zoom) in PHOTOS.items():
+        save(crop(Image.open(SRC / f"{s}.jpg").convert("RGB"), ratio, fx, fy, *zoom), name, widths)
         print("hotovo:", name)
     hero()
     header()

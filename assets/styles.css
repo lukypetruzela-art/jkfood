@@ -1017,3 +1017,6 @@ body.has-enq .mcta{display:none}
   .vwhy .b2b-why h3{margin-top:12px;font-size:17px}
   .vwhy .b2b-why p{font-size:14.5px;line-height:1.45}
 }
+
+.quote-photo{flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--blush)}
+.quote-photo img{display:block;width:100%;height:100%;object-fit:cover}
