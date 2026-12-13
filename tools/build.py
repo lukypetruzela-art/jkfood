@@ -1938,6 +1938,8 @@ def finalize_html():
     for f in [*(ROOT / "assets").glob("*.js"), *(ROOT / "assets").glob("*.json"), *(ROOT / "tools").glob("*.py"), *(ROOT / "tools").glob("*.html")]:
         js |= set(re.findall(r"[A-Za-z_][\w-]*", f.read_text(encoding="utf-8")))
     tokens = set(js)
+    scroll_tokens = set(re.findall(r"[A-Za-z_][\w-]*", (ROOT / "assets" / "scroll.js").read_text(encoding="utf-8")))
+    sver = hashlib.sha1((ROOT / "assets" / "scroll.js").read_bytes()).hexdigest()[:8]
     for p in allpages:
         tokens |= cssmin.tokens_from_html(p.read_text(encoding="utf-8"))
     # písma mají v adrese otisk obsahu → mohou se v prohlížeči ukládat natrvalo, a přesto se po změně stáhnou znovu
@@ -1954,12 +1956,15 @@ def finalize_html():
         html = re.sub(r'(assets/fonts/)([\w-]+\.woff2)(?:\?v=\w+)?"', lambda m: f'{m.group(1)}{m.group(2)}?v={fver.get(m.group(2), "")}"', html)
         if "<!-- HOME:START -->" in html:     # úvodní stránka: ve stránce jen styly, které sama používá
             pre = "../" if p.parent.name == "en" else ""
-            css = cssmin.minify(src, cssmin.tokens_from_html(html)).replace("url(fonts/", f"url({pre}assets/fonts/")
+            css = cssmin.minify(src, cssmin.tokens_from_html(html) | scroll_tokens).replace("url(fonts/", f"url({pre}assets/fonts/")
             html = re.sub(r"(<!-- HOME:START -->.*?)<style>.*?</style>", lambda m: m.group(1) + "<style>" + css + "</style>", html, flags=re.S)
         if p.name == "404.html":
             if html != orig:
                 p.write_text(html, encoding="utf-8")
             continue
+        html = re.sub(r'<script src="(?:\.\./)?assets/scroll\.js\?v=\w+" defer></script>\n?', "", html)
+        pre_s = "../" if p.parent.name == "en" else ""
+        html = html.replace("</body>", f'<script src="{pre_s}assets/scroll.js?v={sver}" defer></script>\n</body>', 1)
         html = re.sub(r'<source [^>]*type="image/avif">', "", html)          # idempotentní: nejdřív staré AVIF pryč
 
         def avif(m):

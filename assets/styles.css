@@ -1139,3 +1139,45 @@ body.has-enq .mcta{display:none}
   .mg-card span{padding:22px 24px}.mg-card b{display:block;font-family:var(--font-head);font-weight:600;font-size:21px;line-height:1.15}.mg-card small{display:block;margin-top:6px;font-size:15px;color:rgba(255,255,255,.85)}
 }
 @keyframes megaIn{from{opacity:0;transform:translateY(-8px)}}
+
+/* ================= animace při rolování (assets/scroll.js) – třídy přidává jen skript ================= */
+@property --fill{syntax:'<number>';inherits:true;initial-value:0}
+.sx-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:var(--red);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.sx .sx-pre{opacity:0;transform:translate3d(0,34px,0);transition:none}
+.sx .sx-in{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+.sx .sx-split .sx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.sx .sx-split .sx-w>span{display:inline-block;transform:translate3d(0,118%,0);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 60ms)}
+.sx .sx-split.sx-in .sx-w>span,.sx .sx-split.sx-done .sx-w>span{transform:none}
+.sx .sx-split.sx-in,.sx .sx-split.sx-done{opacity:1;transform:none}
+.sx .sx-px{will-change:transform}
+.vhero-bg,.vhero-in{will-change:transform}
+
+/* postup spolupráce: kroky se rozsvěcují s rolováním, čára se dokresluje */
+.sx .steps.sxs li{transition:opacity .5s var(--ease)}
+.sx .steps.sxs li:not(.on){opacity:.36}
+.sx .steps.sxs li .n{transition:background-color .4s,border-color .4s,transform .5s var(--ease),box-shadow .5s}
+.sx .steps.sxs li.on .n{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.06)}
+.sx .steps.sxs li.cur .n{box-shadow:0 0 0 9px rgba(227,35,27,.2)}
+.sx .steps.sxs li::after{background:linear-gradient(var(--red),var(--red)) 0 0/calc(var(--fill,0) * 100%) 100% no-repeat,var(--line);transition:--fill .9s var(--ease)}
+.sx .dark .steps.sxs li::after{background:linear-gradient(#E3231B,#E3231B) 0 0/calc(var(--fill,0) * 100%) 100% no-repeat,rgba(255,255,255,.16)}
+@media (max-width:760px){
+  .sx .steps.sxs li::after{background:linear-gradient(var(--red),var(--red)) 0 0/100% calc(var(--fill,0) * 100%) no-repeat,var(--line)}
+  .sx .dark .steps.sxs li::after{background:linear-gradient(#E3231B,#E3231B) 0 0/100% calc(var(--fill,0) * 100%) no-repeat,rgba(255,255,255,.16)}
+}
+/* počítač: sekce se na chvíli „připíchne“ a kroky se odkrývají rolováním */
+.sx-pin{padding:0!important;height:360vh;overflow:clip}
+.sx-pin .pin{position:sticky;top:0;height:100vh;overflow:hidden;box-sizing:border-box;padding:calc(84px + 2vh) 0 4vh;display:flex;flex-direction:column;justify-content:center}
+.sx-pin .dark-bg{opacity:.14}
+.sx-pin .dark-bg img{transform:scale(calc(1.04 + var(--sp,0) * .22));transform-origin:60% 50%}
+.sx-pin .dark-mark{transform:translate3d(0,calc(var(--sp,0) * -90px),0) rotate(calc(var(--sp,0) * 14deg))}
+.sx-pin .steps.sxs li::after{transition:none}
+.sx-pin .steps.sxs li .n{transition:background-color .3s,border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.sx-pin .steps-cta,.sx-pin .intro{opacity:1;transform:none}
+
+/* časová osa se kreslí podle rolování */
+.sx .timeline{position:relative;border-left-color:var(--line)}
+.sx .timeline::before{content:"";position:absolute;left:-1.5px;top:0;bottom:0;width:1.5px;background:var(--red);transform:scaleY(var(--tl,0));transform-origin:50% 0}
+.sx .timeline li::before{transition:background-color .4s,transform .5s var(--ease)}
+.sx .timeline li.on::before{background:var(--red);transform:scale(1.25)}
+.sx .timeline li .y,.sx .timeline li p{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.sx .timeline li:not(.on) .y,.sx .timeline li:not(.on) p{opacity:.35;transform:translate3d(0,8px,0)}
