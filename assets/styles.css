@@ -1081,3 +1081,19 @@ body.has-enq .mcta{display:none}
 @media (max-width:900px){.vhero-proof{grid-template-columns:repeat(2,1fr)}.vhero-proof li:nth-child(3){border-left:0}.vhero-proof li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}}
 @media (max-width:760px){.vhero-ctas .btn{width:100%;justify-content:center}.vhero-proof li{padding:14px 16px}.vhero-proof span{font-size:13px}.vhero{padding-bottom:40px}}
 @media (min-width:761px){.vhero h1{font-size:clamp(44px,5.6vw,88px)}.vhero{padding-top:clamp(40px,4vw,64px);padding-bottom:clamp(110px,9vw,150px)}.vhero-proof{margin-top:clamp(24px,3vw,40px)}}
+
+/* ---------- úvod: karty pilířů pod fotkou (bez překryvu), animace při rolování ---------- */
+.home .pillars{margin-top:0;padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+.home .vhero{padding-bottom:clamp(36px,4vw,56px)}
+.pil-head{margin-bottom:clamp(24px,3vw,40px);max-width:24ch}
+.pil-eyebrow{font-family:var(--font-head);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.pil-head h2{margin-top:10px;font-family:var(--font-head);font-weight:600;font-size:clamp(30px,3.6vw,52px);line-height:1.05;letter-spacing:-.025em}
+.home .pil{box-shadow:0 24px 48px -30px rgba(31,26,25,.55)}
+.pil-grid>li{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.pil-grid>li.reveal{opacity:1;transform:none}
+.pil-grid>li.reveal.rv-pre{opacity:0;transform:translateY(44px)}
+.pil.has-img:hover .pil-bg{transform:scale(1.08)}
+.pil:hover .pil-go{width:60px}
+.pil-ic{transition:transform .4s var(--ease)}.pil:hover .pil-ic{transform:rotate(-8deg) scale(1.08)}
+@media (max-width:760px){.home .pillars{padding-top:36px}.pil-head{margin-bottom:20px}}
+@media (prefers-reduced-motion:reduce){.pil-grid>li.reveal.rv-pre{opacity:1;transform:none}}
