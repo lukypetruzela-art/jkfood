@@ -1,5 +1,5 @@
 /* Sdílené styly webu J.K.FOOD (index.html, sortiment.html) */
-/* Písma jako na e-shopu chut.kostera.cz: DM Sans (nadpisy) + Inter (text).
+/* Písma jako na e-shopu machut.cz: DM Sans (nadpisy) + Inter (text).
    Obě SIL OFL 1.1 (viz fonts/OFL-*.txt), hostováno lokálně, oříznuto na latinku + češtinu a tloušťky 400–700. */
 @font-face{font-family:"DM Sans";src:url(fonts/dmsans-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2190-2193,U+2197,U+2212}
 @font-face{font-family:"DM Sans";src:url(fonts/dmsans-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-017F,U+02C7,U+02D8-02DD}

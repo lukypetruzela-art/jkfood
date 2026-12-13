@@ -35,7 +35,7 @@
 
 ## Dlouhodobě (to, co posune web ve výsledcích nejvíc)
 
-- **Odkazy z e-shopu chut.kostera.cz** na web kostera.cz (patička, „O nás“) a naopak.
+- **Odkazy z e-shopu machut.cz** na web kostera.cz (patička, „O nás“) a naopak.
 - **Popisy výrobků**: zatím jsou v katalogu jen názvy. Krátký popis a použití u hlavních výrobků
   (např. „Gulášové koření – složení, dávkování, na co se hodí“) je nejsilnější obsah pro vyhledávání.
 - **Fotky** výroby a výrobků s výstižnými názvy souborů a popisky.

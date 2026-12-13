@@ -1153,7 +1153,7 @@ def build_ai(items):
 - Služby: vývoj kořenicích směsí na míru, navážení směsí na výrobní dávku, technologické postupy ke kombi směsím,
   dodávky vlastní dopravou (obvykle do 5 pracovních dnů), osobní odběr, obchodní zástupci ve všech krajích ČR
 - Kontakt: +420 556 310 205, kostera@kostera.cz
-""" + "".join(f"- {p['jmeno']} ({p['pozice']}): {p.get('telefon', '')}, {p.get('email', '')}\n" for p in people) + f"""- E-shop pro domácnosti: https://eshop.kostera.cz/
+""" + "".join(f"- {p['jmeno']} ({p['pozice']}): {p.get('telefon', '')}, {p.get('email', '')}\n" for p in people) + f"""- E-shop pro domácnosti: https://machut.cz/
 - Jazyky: čeština, angličtina
 
 ## Hlavní stránky
