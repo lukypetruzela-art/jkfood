@@ -84,7 +84,7 @@ INDEX = [
     ('aria-label="J.K.FOOD v číslech"', 'aria-label="J.K.FOOD in numbers"'),
     ('<li><b data-count="490" data-suffix="+">490+</b><span>výrobků v&nbsp;sortimentu</span></li>', '<li><b data-count="490" data-suffix="+">490+</b><span>products in the range</span></li>'),
     ("<li><b>od&nbsp;1996</b><span>rodinná firma z&nbsp;Větřkovic</span></li>", "<li><b>since&nbsp;1996</b><span>family company from Větřkovice</span></li>"),
-    ("<li><b>6 oborů</b><span>od gastra po masný průmysl</span></li>", "<li><b>6 sectors</b><span>from catering to meat processing</span></li>"),
+    ("<li><b>IFS a&nbsp;BIO</b><span>certifikace výroby</span></li>", "<li><b>IFS and&nbsp;BIO</b><span>certified production</span></li>"),
     ("<li><b>R&amp;D</b><span>vývoj směsí na míru</span></li>", "<li><b>R&amp;D</b><span>custom blend development</span></li>"),
     # pilíře a čísla
     ('<div class="pil-head"><p class="pil-eyebrow">Co děláme</p><h2 id="pil-title">Tři cesty, jak spolupracovat</h2></div>', '<div class="pil-head"><p class="pil-eyebrow">What we do</p><h2 id="pil-title">Three ways to work together</h2></div>'),
