@@ -660,7 +660,7 @@ def build_index(v):
     # rychlost: úvodní fotka se začne stahovat hned a styly jsou přímo ve stránce (odpadá blokující požadavek)
     css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8").replace("url(fonts/", "url(assets/fonts/")
     home = ('<link rel="preload" as="image" href="img/uvod-m-600.avif" media="(max-width:760px)" type="image/avif" fetchpriority="high">\n'
-            '<link rel="preload" as="image" href="img/uvod-1536.avif" imagesrcset="img/uvod-900.avif 900w, img/uvod-1536.avif 1536w" '
+            '<link rel="preload" as="image" href="img/uvod-1536.avif" imagesrcset="img/uvod-900.avif 900w, img/uvod-1536.avif 1536w, img/uvod-2400.avif 2400w" '
             'imagesizes="100vw" media="(min-width:761px)" type="image/avif" fetchpriority="high">\n'
             f"<style>{css}</style>")
     s = re.sub(r"<!-- HOME:START -->.*?<!-- HOME:END -->", lambda m: f"<!-- HOME:START -->\n{home}\n<!-- HOME:END -->", s, flags=re.S)
@@ -1765,6 +1765,24 @@ def build_b2b(items):
 AVIF_RE = re.compile(r'(img/[\w/-]+)\.webp')
 
 
+_IMG_VER = {}
+IMG_URL = re.compile(r'(?<![\w/.-])((?:\.\./)?img/[\w/-]+\.(?:avif|webp|jpg|png))(?:\?v=\w+)?(?=[\s"\',)])')
+
+
+def version_images(html):
+    """K adresám fotek přidá ?v=<otisk souboru>. Fotky se v prohlížeči i na CDN ukládají na 30 dní, takže bez toho
+    by lidé po výměně fotky (stejný název souboru) dál viděli starou. Po změně souboru se adresa změní sama."""
+    def ver(m):
+        rel = m.group(1).replace("../", "")
+        f = ROOT / rel
+        if not f.is_file():
+            return m.group(1)
+        if rel not in _IMG_VER:
+            _IMG_VER[rel] = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+        return f"{m.group(1)}?v={_IMG_VER[rel]}"
+    return IMG_URL.sub(ver, html)
+
+
 def finalize_html():
     """Po vygenerování všech stránek: zmenšené styly (jen použitá pravidla), fotky AVIF (s WebP jako zálohou)
     a okamžité přechody mezi stránkami."""
@@ -1812,6 +1830,7 @@ def finalize_html():
         html = re.sub(r'<source [^>]*type="image/webp">', avif, html)
         if 'type="speculationrules"' not in html:
             html = html.replace("</body>", SPECULATION + "\n</body>", 1)
+        html = version_images(html)
         if html != orig:
             p.write_text(html, encoding="utf-8")
 
