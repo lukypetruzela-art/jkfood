@@ -703,14 +703,14 @@ def site_chrome(nav_current=None, en_file=None, absolute=False):
 
 
 # fotka v tmavém záhlaví podstránek (stejná jako na úvodu; rozmazání pod textem je předpočítané ve fotce)
-PHERO_BG = ('<picture class="phero-bg"><source media="(max-width:760px)" srcset="img/uvod-m-600.webp" type="image/webp">'
-            '<source srcset="img/uvod-900.webp 900w, img/uvod-1536.webp 1536w" sizes="100vw" type="image/webp">'
-            '<img src="img/uvod.jpg" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></picture>')
+PHERO_BG = ('<picture class="phero-bg"><source media="(max-width:760px)" srcset="img/hlavicka-m-600.webp" type="image/webp">'
+            '<source srcset="img/hlavicka-900.webp 900w, img/hlavicka-1536.webp 1536w" sizes="100vw" type="image/webp">'
+            '<img src="img/hlavicka.jpg" alt="" width="900" height="373" fetchpriority="high" decoding="async"></picture>')
 
 
 # fotku záhlaví načíst hned (je to nejvýraznější prvek stránky): AVIF, mobil a počítač zvlášť
-PHERO_PRELOAD = ('<link rel="preload" as="image" href="img/uvod-m-600.avif" media="(max-width:760px)" type="image/avif" fetchpriority="high">\n'
-                 '<link rel="preload" as="image" href="img/uvod-1536.avif" imagesrcset="img/uvod-900.avif 900w, img/uvod-1536.avif 1536w" '
+PHERO_PRELOAD = ('<link rel="preload" as="image" href="img/hlavicka-m-600.avif" media="(max-width:760px)" type="image/avif" fetchpriority="high">\n'
+                 '<link rel="preload" as="image" href="img/hlavicka-1536.avif" imagesrcset="img/hlavicka-900.avif 900w, img/hlavicka-1536.avif 1536w" '
                  'imagesizes="100vw" media="(min-width:761px)" type="image/avif" fetchpriority="high">')
 
 
@@ -923,7 +923,10 @@ def build_career(v):
         jobs.append(f'<li class="job"><details{" open" if i == 0 else ""}><summary><h3>{esc(j["nazev"])}</h3>'
                     f'<span class="job-tags">{tags}</span><span class="job-toggle" aria-hidden="true"></span></summary>'
                     f'<div class="job-body"><div class="job-cols">{"".join(cols)}</div><div class="job-actions">{"".join(actions)}</div></div></details></li>')
+    strip = "".join(f'<li>{small_photo(f"kariera-{i + 1}", alt, "(max-width:560px) 92vw, 360px").replace("720\" height=\"900", "720\" height=\"540")}</li>'
+                    for i, alt in enumerate(["Zaměstnanec při práci ve výrobě", "Zaměstnanec na vysokozdvižném vozíku ve skladu", "Laborantka při práci v laboratoři"]))
     body = (f'<section class="career-why" aria-labelledby="why-title"><h2 id="why-title" class="sr">Proč pracovat u nás</h2><ul class="why">{why}</ul></section>'
+            f'<ul class="career-photos">{strip}</ul>'
             f'<section class="career-jobs" aria-labelledby="jobs-title"><div class="team-grp-head"><h2 id="jobs-title">Volné pozice</h2>'
             f'<p id="jobsCount">{jobs_count(len(active))}</p></div>'
             f'<ul class="jobs" id="jobs">{"".join(jobs) or JOBS_EMPTY}</ul></section>'
@@ -1388,12 +1391,16 @@ def photo(src, alt, cls="b2b-photo"):
     return (f'<figure class="{cls}"><picture><source srcset="img/{src}-600.webp 600w, img/{src}-800.webp 800w, img/{src}-1000.webp 1000w" sizes="(max-width:900px) 92vw, 560px" type="image/webp">'
             f'<img src="img/{src}.jpg" alt="{alt}" width="1000" height="800" decoding="async"></picture></figure>')
 
+def small_photo(src, alt, sizes="(max-width:560px) 46vw, 260px"):
+    """Menší fotka (480 a 720 px) do mřížky."""
+    return (f'<figure class="b2b-sm"><picture><source srcset="img/{src}-480.webp 480w, img/{src}-720.webp 720w" sizes="{sizes}" type="image/webp">'
+            f'<img src="img/{src}.jpg" alt="{alt}" width="720" height="900" loading="lazy" decoding="async"></picture></figure>')
+
+
 SPECULATION = ('<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},'
                '{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[target=_blank], [href^=\'tel:\'], [href^=\'mailto:\']"}}]},'
                '"eagerness":"moderate"}]}</script>')
-AVIF_SRC = ["img/uvod-m-600", "img/uvod-900", "img/uvod-1536", "img/hero-2-700", "img/hero-2-900"] + [
-    f"img/{n}-{w}" for n in ("pilir-prumysl", "pilir-vyvoj", "pilir-produkty") for w in (600, 800, 1000)] + sorted(
-    str(f.relative_to(ROOT))[:-5] for f in (ROOT / "img").glob("obor-*-*.webp"))
+AVIF_SRC = sorted(f"img/{f.stem}" for f in (ROOT / "img").glob("*-[0-9]*.webp"))
 
 
 def make_avif():
@@ -1422,10 +1429,10 @@ OBOR_ALT = {
                        "Baker sprinkling a seed mix over unbaked rolls on a tray, bakery oven in the background"),
     "snacky-a-pochutiny.html": ("Paprikové koření se sype na chipsy a křupky v nerezovém ochucovacím bubnu",
                                 "Paprika seasoning being dusted over crisps and puffed snacks in a stainless seasoning drum"),
-    "gastro-a-jidelny.html": ("Kuchař míchá polévku ve velkém hrnci, vedle gastronádoby se sušenou zeleninou, bylinkami a paprikou",
-                              "Cook stirring soup in a large pot, next to containers of dried vegetables, herbs and paprika"),
-    "privatni-znacka.html": ("Bílé sáčky a sklenice s kořením bez potisku na balicí lince, ruka v rukavici kontroluje sáček",
-                             "Unprinted white pouches and jars of spices on a packaging line, a gloved hand checking a pouch"),
+    "gastro-a-jidelny.html": ("Sypká surovina padá z násypky do velkého modrého vaku ve výrobní hale",
+                              "Free-flowing ingredient falling from a hopper into a large blue bag in the production hall"),
+    "privatni-znacka.html": ("Sáčky s balenými surovinami na otočném stole balicí linky",
+                             "Pouches of packed ingredients on the rotating table of a packaging line"),
 }
 
 
@@ -1462,7 +1469,7 @@ PRUMYSL_CS = dict(
     tag="Spolehlivý partner pro průmyslové aplikace", h2="Dehydratované suroviny a&nbsp;technologické směsi",
     p="Pro průmyslové provozy dodáváme dehydratované suroviny, kořenicí a&nbsp;technologické směsi, které umožňují přesné dávkování, stabilní chuť a&nbsp;snadné zapojení do výrobních linek. Každé řešení přizpůsobujeme konkrétní technologii, výrobnímu procesu a&nbsp;požadovanému výsledku.",
     lead="Naše řešení pomáhají:", pts=["snížit závislost na sezónních surovinách", "zjednodušit výrobní procesy", "zajistit stejnou kvalitu napříč šaržemi"],
-    alt="Pracovnice obsluhuje průmyslový míchací stroj s kořenicí směsí", sectors="Obory, kterým dodáváme",
+    alt="Pracovnice u oranžových těstovin na výrobní lince", sectors="Obory, kterým dodáváme",
     cta_title="Kontakt pro průmyslové partnery",
     cta_text="Máte konkrétní požadavky nebo hledáte spolehlivého dodavatele pro výrobu? Rádi s&nbsp;vámi projdeme možnosti spolupráce.",
     obor="Průmysl")
@@ -1492,7 +1499,7 @@ VYVOJ_CS = dict(
     tag="Stálá kvalita začíná u vývoje", h2="Co ve vývoji řešíme",
     p="Každý výrobek vyvíjíme s&nbsp;ohledem na jeho skutečné použití – ve výrobě, gastronomii i&nbsp;retailu. Sledujeme technologické chování, senzoriku i&nbsp;opakovatelnost výsledku. Nevyvíjíme do šuplíku, ale pro výrobu.",
     lead="Zaměřujeme se zejména na:", pts=["chuť, vůni a stálost barvy", "homogenitu směsí a stabilitu šarží", "dávkování, sypkost a mísitelnost", "chování výrobku při zpracování a skladování"],
-    alt="Laboratoř: vzorek kořenicí směsi na laboratorní váze, zkumavky se vzorky koření",
+    alt="Laborantka odvažuje vzorek směsi na laboratorní váze",
     h2b="Vývoj na míru a&nbsp;spolupráce",
     pb="Spolupracujeme s&nbsp;výrobci, gastronomií i&nbsp;partnery pro private label. Připravujeme nové výrobky a&nbsp;upravujeme stávající receptury podle konkrétního zadání, technologie a&nbsp;požadované ceny.",
     cards=[("Vývoj směsí na míru", "Nová chuť podle vašeho zadání a&nbsp;technologie."),
@@ -1526,8 +1533,9 @@ JIDLA_CS = dict(
     tag="Spolehlivé řešení, když je čas rozhodující", h2="Kompletní jídlo za pár minut",
     p="Řada hotových jídel v&nbsp;kelímku značek CHUŤ a&nbsp;HOT&amp;GO je určená pro rychlou a&nbsp;jednoduchou přípravu. Stačí zalít horkou vodou a&nbsp;za několik minut je jídlo připravené k&nbsp;podávání – doma, v&nbsp;práci i&nbsp;na cestách.",
     lead="Každý kelímek:", pts=["je kompletní hotové jídlo", "má jasný a jednoduchý způsob přípravy", "dává pokaždé stejný chuťový výsledek", "nepotřebuje další suroviny ani vybavení"],
-    ph_hero="Fotka řady CHUŤ a HOT&amp;GO", ph_hero_label="Místo pro fotografii hotových jídel CHUŤ a HOT&amp;GO",
-    ph_item="Foto kelímku", ph_item_sub="název · gramáž · příprava", h_types="Druhy a balení",
+    hero_alt="Kelímky HOT&amp;GO na dopravním pásu výrobní linky", h_types="Z naší výroby",
+    gal=["Kelímek HOT&amp;GO Apple &amp; Cinnamon Porridge na pásu před uzavřením",
+         "Kelímek HOT&amp;GO na konci tunelu výrobní linky", "Hotový kelímek HOT&amp;GO v kontrolním zařízení linky"],
     h_b2b="Pro obchodní partnery",
     pb="Hotová jídla v&nbsp;kelímku se snadno skladují, přenášejí i&nbsp;prodávají. Hodí se tam, kde zákazníci potřebují rychlé a&nbsp;spolehlivé jídlo – v&nbsp;kancelářích a&nbsp;pracovních provozech, pro studenty i&nbsp;na cestách.",
     cards=[("Rychlá příprava", "Bez vaření – stačí horká voda."), ("Žádné nádobí navíc", "Jídlo se připraví i&nbsp;podává přímo v&nbsp;kelímku."),
@@ -1539,13 +1547,12 @@ JIDLA_CS = dict(
 def page_jidla(lang="cs"):
     L = ui(lang)
     T = _en().JIDLA_EN if lang == "en" else JIDLA_CS
-    ph = "".join(f'<li class="b2b-ph"><span class="b2b-ph-ic" aria-hidden="true"></span><b>{T["ph_item"]}</b><span>{T["ph_item_sub"]}</span></li>' for _ in range(4))
+    gal = "".join(f'<li>{small_photo(f"hotgo-{i + 1}", alt)}</li>' for i, alt in enumerate(T["gal"]))
     body = (f'<section class="obor-sec b2b-split" aria-labelledby="hj-co"><div><p class="b2b-tag">{T["tag"]}</p>'
             f'<h2 class="obor-h" id="hj-co">{T["h2"]}</h2><p class="b2b-p">{T["p"]}</p>'
-            + bullets(T["lead"], T["pts"])
-            + f'</div><div class="b2b-ph-hero" role="img" aria-label="{T["ph_hero_label"]}"><span class="b2b-ph-ic" aria-hidden="true"></span><b>{T["ph_hero"]}</b></div></section>'
+            + bullets(T["lead"], T["pts"]) + "</div>" + photo("produkt-hotgo", T["hero_alt"]) + "</section>"
             f'<section class="obor-sec" aria-labelledby="hj-druhy"><h2 class="obor-h" id="hj-druhy">{T["h_types"]}</h2>'
-            f'<ul class="b2b-ph-grid">{ph}</ul></section>'
+            f'<ul class="b2b-gal">{gal}</ul></section>'
             f'<section class="obor-sec" aria-labelledby="hj-b2b"><h2 class="obor-h" id="hj-b2b">{T["h_b2b"]}</h2><p class="b2b-p">{T["pb"]}</p>'
             + cards(T["cards"]) + "</section>")
     cta = cta_band("hj-cta", T["cta_title"], T["cta_text"],
@@ -1569,7 +1576,7 @@ QUALITY_CS = dict(
     p="Dokumenty, které potřebujete při schvalování dodavatele, shrnujeme na jednom místě. Chybí vám něco? Napište nám.",
     lead="Certifikáty a normy:",
     pts=[FILL.format("seznam skutečně držených certifikátů, např. ISO a IFS, včetně platnosti")],
-    alt="Kontrola vzorku kořenicí směsi v laboratoři",
+    alt="Čtečka čárových kódů při skenování štítku na vaku se surovinou",
     h_watch="Co hlídáme",
     watch=[("Stálost šarží", "Stejná chuť, barva a sypkost v&nbsp;každé šarži. Recepturu zafixujeme, aby každá šarže byla stejná."),
            ("Suroviny a dodavatelé", FILL.format("jak se kontrolují vstupní suroviny a dodavatelé")),
@@ -1604,7 +1611,7 @@ def page_kvalita(lang="cs"):
     watch = "".join(f"<li>{kvalita_icon(i)}<h3>{t}</h3><p>{x}</p></li>" for i, (t, x) in enumerate(T["watch"]))
     body = (f'<section class="obor-sec b2b-split" aria-labelledby="kv-co"><div><p class="b2b-tag">{T["tag"]}</p>'
             f'<h2 class="obor-h" id="kv-co">{T["h2"]}</h2><p class="b2b-p">{T["p"]}</p>'
-            + bullets(T["lead"], T["pts"]) + "</div>" + photo("pilir-vyvoj", T["alt"]) + "</section>"
+            + bullets(T["lead"], T["pts"]) + "</div>" + photo("kvalita-sledovatelnost", T["alt"]) + "</section>"
             f'<section class="obor-sec" aria-labelledby="kv-watch"><h2 class="obor-h" id="kv-watch">{T["h_watch"]}</h2>'
             f'<ul class="b2b-why">{watch}</ul></section>'
             f'<section class="obor-sec" aria-labelledby="kv-docs"><h2 class="obor-h" id="kv-docs">{T["h_docs"]}</h2>'
