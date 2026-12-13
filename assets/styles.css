@@ -607,7 +607,7 @@ form.q[hidden],.q-done[hidden]{display:none}
 .vsort-list a:hover .vs-go{background:var(--red);border-color:var(--red);color:#fff;transform:translateX(4px)}
 @media (max-width:900px){.vsort-grid{grid-template-columns:1fr}.vsort-ph{display:none}}
 @media (prefers-reduced-motion:reduce){.vsort-list a,.vs-go{transition:none}}
-@media (min-width:901px){.vsort-side{position:sticky;top:110px}}
+@media (min-width:901px){.vsort-side .h2{margin-top:-.13em}}
 /* záložky oborů s odkazem, nenápadný e-shop, stránky oborů */
 .panel-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .panel-btns .btn{margin-top:0}
