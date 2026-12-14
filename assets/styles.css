@@ -1190,3 +1190,12 @@ body.has-enq .mcta{display:none}
 .sx-pin .dark-bg img,.sx-pin .dark-mark{will-change:transform}
 .sx-pin .dark-bg{contain:strict}
 .sx .steps.sxs li{will-change:opacity}
+
+/* časté dotazy: na všech zařízeních nejdřív 4 otázky, ostatní po rozkliknutí tlačítka */
+.faq[data-all].is-collapsed>:nth-child(n+5){display:none}
+.faq[data-all]+.more-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-height:48px;padding:0 24px;border:1.5px solid var(--ink);border-radius:var(--drop);background:#fff;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;transition:background-color .25s,color .25s}
+.faq[data-all]+.more-btn:hover{background:var(--ink);color:#fff}
+.faq[data-all]+.more-btn::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s var(--ease)}
+.faq[data-all]+.more-btn[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-2px)}
+@media (min-width:901px){.faq[data-all]+.more-btn{grid-column:2;justify-self:start}}
+.faq[data-all]+.more-btn{margin-top:calc(22px - clamp(40px,6vw,104px))}

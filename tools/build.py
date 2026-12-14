@@ -629,7 +629,7 @@ def render_faq(lang="cs"):
           <h2 class="h2" id="faq-title">{esc(d["nadpis"])}</h2>
           <p class="intro">{intro}</p>
         </div>
-        <div class="faq" data-collapse data-more="{'Zobrazit všechny otázky' if lang == 'cs' else 'Show all questions'}" data-less="{'Zobrazit méně' if lang == 'cs' else 'Show less'}">{items}</div>
+        <div class="faq" data-collapse data-all data-more="{'Zobrazit všechny otázky' if lang == 'cs' else 'Show all questions'}" data-less="{'Zobrazit méně' if lang == 'cs' else 'Show less'}">{items}</div>
       </div>"""
 
 

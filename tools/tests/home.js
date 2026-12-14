@@ -5,13 +5,14 @@ const {chromium}=require('playwright');const BASE=process.env.BASE||'http://127.
 await p.goto(BASE+'/index.html');await p.waitForTimeout(500);
 const vis=(sel)=>p.$$eval(sel,e=>e.filter(x=>x.offsetParent!==null).length);
 ok(await vis('.vsort-list > li')===5,'mobil: sortiment ukazuje 5 řádků ('+await vis('.vsort-list > li')+')');
-ok(await vis('.faq > details')===5,'mobil: dotazy ukazují 5 otázek');
+ok(await vis('.faq > details')===4,'mobil: dotazy ukazují 4 otázky');
 await p.evaluate(()=>document.querySelector('.faq').nextElementSibling.scrollIntoView());await p.tap('.faq + .more-btn');await p.waitForTimeout(200);
 ok(await vis('.faq > details')===9,'po klepnutí všech 9 otázek');
 ok((await p.textContent('.faq + .more-btn')).includes('méně'),'tlačítko se změní na „Zobrazit méně“');
-// desktop: nic se nesbaluje
+// desktop: dotazy také nejdřív 4, sortiment se nesbaluje
 const d=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();await d.route(/youtube|ytimg|google/,r=>r.abort());await d.goto(BASE+'/index.html');await d.waitForTimeout(400);
-ok(await d.$$eval('.vsort-list > li',e=>e.filter(x=>x.offsetParent!==null).length)===10,'počítač: všech 10 kategorií, tlačítko skryté: '+await d.$$eval('.more-btn',e=>e.every(x=>x.offsetParent===null)));
+ok(await d.$$eval('.faq > details',e=>e.filter(x=>x.offsetParent!==null).length)===4,'počítač: dotazy ukazují 4 otázky');
+ok(await d.$$eval('.vsort-list > li',e=>e.filter(x=>x.offsetParent!==null).length)===10,'počítač: všech 10 kategorií, tlačítko skryté: '+await d.$$eval('.vsort-list + .more-btn',e=>e.every(x=>x.offsetParent===null)));
 // formulář: příloha – klientská kontrola
 const f=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();await f.route(/youtube|ytimg|google/,r=>r.abort());await f.goto(BASE+'/index.html#kontakt');await f.waitForTimeout(500);
 await f.setInputFiles('#f-file',{name:'virus.exe',mimeType:'application/octet-stream',buffer:Buffer.from('MZ')});await f.waitForTimeout(150);
